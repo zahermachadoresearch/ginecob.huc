@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -885,4 +884,2414 @@
        MODAL DE AUTENTICACIÓN DE RESIDENTES HUC
        ========================================================================= -->
   <div id="auth-modal" class="modal-backdrop">
-    
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-brand">
+          <div class="huc-logo-badge">
+            <svg viewBox="0 0 64 64" width="34" height="34">
+              <circle cx="32" cy="32" r="29" fill="none" stroke="#0B2D71" stroke-width="3"/>
+              <rect x="29" y="14" width="6" height="36" rx="2" fill="#0B2D71"/>
+              <rect x="18" y="25" width="28" height="6" rx="2" fill="#0B2D71"/>
+              <circle cx="32" cy="11" r="3" fill="#0088E8"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;color:#7DD3FC;font-weight:700;">Hospital Digital • HUC</div>
+            <div style="font-size:15px;font-weight:800;">Acceso Servicio Ginecobstetricia</div>
+          </div>
+        </div>
+        <button id="btn-close-auth" type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;">✕</button>
+      </div>
+
+      <div class="auth-body">
+        <div class="seg-tabs">
+          <button id="auth-tab-login" type="button" class="seg-btn active">Iniciar Sesión</button>
+          <button id="auth-tab-register" type="button" class="seg-btn">Registrar Residente</button>
+        </div>
+
+        <form id="auth-form" style="display:flex;flex-direction:column;gap:11px;">
+          <div id="auth-register-fields" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="field">
+              <label for="reg-fullname">Nombre y Apellido *</label>
+              <input id="reg-fullname" class="input" type="text" placeholder="Ej. Dra. Camila Rodríguez">
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="reg-mpps">Cédula / MPPS *</label>
+                <input id="reg-mpps" class="input" type="text" placeholder="Ej. V-22450112 / 145890">
+              </div>
+              <div class="field">
+                <label for="reg-year">Año de Residencia</label>
+                <select id="reg-year" class="select">
+                  <option value="R1 Ginecobstetricia">R1 Ginecobstetricia</option>
+                  <option value="R2 Ginecobstetricia">R2 Ginecobstetricia</option>
+                  <option value="R3 Ginecobstetricia">R3 Ginecobstetricia</option>
+                  <option value="Adjunto / Especialista HUC">Adjunto / Especialista HUC</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="auth-user">Usuario *</label>
+            <input id="auth-user" class="input" type="text" required placeholder="residente.huc" value="residente.huc">
+          </div>
+
+          <div class="field">
+            <label for="auth-pass">Contraseña *</label>
+            <input id="auth-pass" class="input" type="password" required placeholder="••••••••" value="huc2026">
+          </div>
+
+          <div id="auth-error-msg" class="alert-banner alert-warn hidden"></div>
+
+          <button id="auth-submit-btn" type="submit" class="btn btn-navy" style="width:100%;padding:10px;">
+            Iniciar Sesión en el Servicio
+          </button>
+        </form>
+
+        <div style="border-top:1px solid var(--huc-border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:11px;color:var(--huc-muted);text-align:center;">
+            Usuario predeterminado: <strong>residente.huc</strong> • Clave: <strong>huc2026</strong>
+          </div>
+          <button id="btn-guard-quick-login" type="button" class="btn btn-primary" style="width:100%;">
+            Entrar como Residente de Guardia
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       BARRA LATERAL IZQUIERDA (ESTILO HOSPITAL DIGITAL HUC)
+       ========================================================================= -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="huc-logo-badge">
+          <svg viewBox="0 0 64 64" width="34" height="34">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#0B2D71" stroke-width="3"/>
+            <rect x="29" y="14" width="6" height="36" rx="2" fill="#0B2D71"/>
+            <rect x="18" y="25" width="28" height="6" rx="2" fill="#0B2D71"/>
+            <circle cx="32" cy="11" r="3" fill="#0088E8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-sub">Hospital Digital</div>
+          <div class="brand-title">Gestograma HUC</div>
+          <div style="font-size:11px;color:#CBD5E1;">Ginecobstetricia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resident-box">
+      <div id="sidebar-res-name" class="resident-name">Residente de Guardia</div>
+      <div id="sidebar-res-meta" class="resident-meta">R2 Ginecobstetricia • HUC</div>
+      <div class="resident-actions">
+        <button id="btn-open-auth" type="button" class="btn btn-primary btn-sm" style="flex:1;">Cambiar Usuario</button>
+        <button id="btn-logout" type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;">Salir</button>
+      </div>
+    </div>
+
+    <nav class="nav-list" aria-label="Navegación Principal">
+      <div class="nav-section-label">Módulos Clínicos</div>
+
+      <button type="button" class="nav-item active" data-tab="tab-gestogram">
+        <span class="nav-item-left">
+          <span>◔</span>
+          <span>Gestograma Interactivo</span>
+        </span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="tab-details">
+        <span class="nav-item-left">
+          <span>📋</span>
+          <span>Ficha Detallada y Biometría</span>
+        </span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="tab-weeks">
+        <span class="nav-item-left">
+          <span>📅</span>
+          <span>Tabla Semanal (1–42 sem)</span>
+        </span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="tab-patients">
+        <span class="nav-item-left">
+          <span>👩‍⚕️</span>
+          <span>Control de Pacientes</span>
+        </span>
+        <span id="nav-patient-count" class="badge-pill">3</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="tab-dicom">
+        <span class="nav-item-left">
+          <span>🖥️</span>
+          <span>Visualizador DICOM</span>
+        </span>
+        <span class="badge-pill">TV/Abd</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div style="font-weight:700;color:#FFFFFF;">Hospital Universitario de Caracas</div>
+      <div>Servicio de Ginecobstetricia</div>
+      <div style="color:#7DD3FC;margin-top:3px;">Regla de Naegele • CLAP/OPS • Hadlock</div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       ÁREA PRINCIPAL DE TRABAJO
+       ========================================================================= -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title-row">
+          <h1 class="topbar-title">Gestograma Digital HUC — Hospital Digital</h1>
+          <span class="patient-chip">
+            <span>Paciente Activa:</span>
+            <strong id="topbar-patient-name">Consulta General</strong>
+          </span>
+        </div>
+        <div id="topbar-eg-line" class="topbar-sub">
+          Hoy: 9 Diciembre 2026 • FUR: 4 Abril 2026 • FPP: 9 Enero 2027
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div style="display:flex;align-items:center;gap:6px;background:#F8FAFC;border:1px solid var(--huc-border);padding:4px 8px;border-radius:8px;">
+          <label for="global-today-date" style="font-size:11px;font-weight:800;color:var(--huc-navy);">CONSULTA:</label>
+          <input id="global-today-date" type="date" class="input" style="padding:4px 7px;font-size:12px;width:auto;" value="2026-12-09">
+          <button id="btn-set-today-ref" type="button" class="btn btn-outline btn-sm">Hoy</button>
+        </div>
+        <button id="btn-copy-summary" type="button" class="btn btn-navy btn-sm">
+          Copiar Resumen HC
+        </button>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <!-- TIRA DE KPIs OBSTÉTRICOS EN TIEMPO REAL -->
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">Edad Gestacional Actual</div>
+          <div id="kpi-eg" class="kpi-value">35 + 4 Semanas</div>
+          <div id="kpi-eg-days" class="kpi-foot">249 días de gestación</div>
+        </div>
+        <div class="kpi-box" style="border-left-color:#0B2D71;">
+          <div class="kpi-label">Fecha Probable de Parto (FPP)</div>
+          <div id="kpi-fpp" class="kpi-value">9 Enero 2027</div>
+          <div id="kpi-remaining" class="kpi-foot">Faltan 4 semanas, 3 días (31 d)</div>
+        </div>
+        <div class="kpi-box" style="border-left-color:#059669;">
+          <div class="kpi-label">Trimestre y Clasificación</div>
+          <div id="kpi-trimester" class="kpi-value">3er Trimestre</div>
+          <div id="kpi-term-status" class="kpi-foot">Pretérmino tardío (34+0 – 36+6)</div>
+        </div>
+        <div class="kpi-box" style="border-left-color:#7C3AED;">
+          <div class="kpi-label">Biometría Fetal Ref. (P50)</div>
+          <div id="kpi-biometry" class="kpi-value">2.590 g • 46,8 cm</div>
+          <div id="kpi-dbp-lf" class="kpi-foot">DBP: 88 mm • LF: 69 mm</div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PESTAÑA 1: GESTOGRAMA INTERACTIVO (RUEDA + CALCULADORA)
+           ===================================================================== -->
+      <section id="tab-gestogram" class="tab-view active">
+        <div class="grid-gestogram">
+          <!-- PANEL IZQUIERDO: CALCULADORA Y RESUMEN -->
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="sub-kicker">Cálculo Obstétrico Sincronizado</div>
+                  <h2>Método de Datación y Ajuste</h2>
+                </div>
+                <button id="btn-reset-demo-dates" type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;">
+                  FUR 04/04/2026
+                </button>
+              </div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="seg-tabs" style="grid-template-columns:repeat(3,1fr);">
+                  <button type="button" class="seg-btn calc-mode-btn active" data-mode="fur">Por FUR</button>
+                  <button type="button" class="seg-btn calc-mode-btn" data-mode="eco">Por Eco Previa</button>
+                  <button type="button" class="seg-btn calc-mode-btn" data-mode="fpp">Por FPP</button>
+                </div>
+
+                <!-- MODO FUR -->
+                <div id="calc-box-fur" class="field">
+                  <label for="input-fur-date">Fecha de Última Regla (FUR)</label>
+                  <input id="input-fur-date" type="date" class="input" value="2026-04-04">
+                </div>
+
+                <!-- MODO ECO PREVIA -->
+                <div id="calc-box-eco" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="field">
+                    <label for="input-eco-date">Fecha de Ecografía Previa</label>
+                    <input id="input-eco-date" type="date" class="input" value="2026-06-20">
+                  </div>
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="input-eco-weeks">Semanas en Eco</label>
+                      <input id="input-eco-weeks" type="number" min="4" max="41" class="input" value="11">
+                    </div>
+                    <div class="field">
+                      <label for="input-eco-days">Días en Eco (0–6)</label>
+                      <input id="input-eco-days" type="number" min="0" max="6" class="input" value="0">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- MODO FPP -->
+                <div id="calc-box-fpp" class="field hidden">
+                  <label for="input-fpp-date">Fecha Probable de Parto (FPP)</label>
+                  <input id="input-fpp-date" type="date" class="input" value="2027-01-09">
+                </div>
+
+                <!-- BOTONES DE AJUSTE FINO -->
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm shift-fur-btn" data-days="-7">-7 días</button>
+                  <button type="button" class="btn btn-outline btn-sm shift-fur-btn" data-days="-1">-1 día</button>
+                  <button type="button" class="btn btn-outline btn-sm shift-fur-btn" data-days="1">+1 día</button>
+                  <button type="button" class="btn btn-outline btn-sm shift-fur-btn" data-days="7">+7 días</button>
+                </div>
+
+                <!-- TARJETA RESUMEN PARA HISTORIA CLÍNICA -->
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span style="color:var(--huc-muted);font-weight:600;">FUR Operativa:</span>
+                    <strong id="sum-fur" style="color:var(--huc-navy);">4 Abril 2026</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span style="color:var(--huc-muted);font-weight:600;">FPP (40 Semanas):</span>
+                    <strong id="sum-fpp" style="color:var(--huc-accent);">9 Enero 2027</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span style="color:var(--huc-muted);font-weight:600;">Edad Gestacional:</span>
+                    <strong id="sum-eg" style="color:var(--huc-navy);">35 + 4 Semanas</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span style="color:var(--huc-muted);font-weight:600;">Trimestre:</span>
+                    <strong id="sum-trim">3er Trimestre</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span style="color:var(--huc-muted);font-weight:600;">Días Transcurridos / Restantes:</span>
+                    <strong id="sum-days">249 d / 31 d</strong>
+                  </div>
+                </div>
+
+                <button id="btn-copy-summary-card" type="button" class="btn btn-primary" style="width:100%;">
+                  Copiar Resumen para Historia Clínica
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL DERECHO: RUEDA OBSTÉTRICA SVG INTERACTIVA -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="sub-kicker">Disco Exterior Calendario 365d • Disco Interior Giratorio</div>
+                <h2>Rueda Típica del Gestograma</h2>
+              </div>
+              <span id="wheel-angle-badge" class="badge-pill" style="font-size:11px;">Ángulo FUR: 92.7°</span>
+            </div>
+
+            <div class="wheel-stage">
+              <div class="wheel-box">
+                <svg id="gestogram-svg" viewBox="-310 -310 620 620" role="img" aria-label="Rueda Obstétrica Interactiva">
+                  <defs>
+                    <filter id="wheelShadow" x="-12%" y="-12%" width="124%" height="124%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0B2D71" flood-opacity="0.22"/>
+                    </filter>
+                  </defs>
+                  <!-- Disco exterior fijo: Calendario anual 365 días -->
+                  <g id="outer-wheel"></g>
+                  <!-- Disco interior giratorio: Semanas 1-42 + Biometría -->
+                  <g id="inner-wheel" filter="url(#wheelShadow)"></g>
+                  <!-- Aguja radial de Fecha de Consulta / Hoy -->
+                  <g id="today-needle" pointer-events="none"></g>
+                  <!-- Centro institucional fijo -->
+                  <g pointer-events="none">
+                    <circle cx="0" cy="0" r="64" fill="#0B2D71" stroke="#FFFFFF" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="58" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="3 2"/>
+                    <text x="0" y="-29" text-anchor="middle" fill="#7DD3FC" font-size="7.5" font-weight="700" letter-spacing="1">HOSPITAL DIGITAL</text>
+                    <text x="0" y="-17" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">HUC • OBSTETRICIA</text>
+                    <line x1="-38" y1="-10" x2="38" y2="-10" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                    <text id="wheel-center-eg" x="0" y="9" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">35 + 4 sem</text>
+                    <text id="wheel-center-fpp" x="0" y="25" text-anchor="middle" fill="#BAE6FD" font-size="9.5" font-weight="700">FPP: 09 ENE 2027</text>
+                    <text id="wheel-center-bio" x="0" y="40" text-anchor="middle" fill="#38BDF8" font-size="8.5" font-weight="700">PFE: 2590 g</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="wheel-legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#BAE6FD;border:1px solid #0284C7;"></span>Semanas (1–42)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#FBCFE8;border:1px solid #DB2777;"></span>DBP (mm)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#FDE68A;border:1px solid #D97706;"></span>Fémur LF (mm)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#DDD6FE;border:1px solid #7C3AED;"></span>Peso (g)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#BBF7D0;border:1px solid #059669;"></span>Talla (cm)</span>
+              </div>
+              <div style="font-size:11px;color:var(--huc-muted);margin-top:6px;text-align:center;">
+                Arrastra el disco interior o haz clic sobre cualquier día del anillo calendario exterior para ajustar la FUR.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PESTAÑA 2: FICHA DETALLADA Y PARÁMETROS MATERNO-FETALES
+           ===================================================================== -->
+      <section id="tab-details" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="sub-kicker">Ficha Perinatal CLAP / HUC</div>
+              <h2 id="detail-title-eg">35 Semanas, 4 Días de Embarazo</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btn-recalc-biometry" type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;">
+                Restaurar Valores por EG
+              </button>
+              <button id="btn-save-details-to-patient" type="button" class="btn btn-primary btn-sm">
+                Guardar en Historia de Paciente
+              </button>
+            </div>
+          </div>
+
+          <div class="card-body" style="display:flex;flex-direction:column;gap:18px;">
+            <!-- RESUMEN OBSTÉTRICO SUPERIOR -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">
+              <div class="summary-rows">
+                <span style="font-size:11px;font-weight:700;color:var(--huc-muted);">HOY (CONSULTA)</span>
+                <strong id="det-hoy" style="color:var(--huc-navy);font-size:14px;">9 Diciembre 2026</strong>
+              </div>
+              <div class="summary-rows">
+                <span style="font-size:11px;font-weight:700;color:var(--huc-muted);">FUR OPERATIVA</span>
+                <strong id="det-fur" style="color:var(--huc-navy);font-size:14px;">4 Abril 2026</strong>
+              </div>
+              <div class="summary-rows">
+                <span style="font-size:11px;font-weight:700;color:var(--huc-muted);">MES DE GESTACIÓN</span>
+                <strong id="det-mes" style="color:var(--huc-navy);font-size:14px;">8° Mes (Lunar 9°)</strong>
+              </div>
+              <div class="summary-rows">
+                <span style="font-size:11px;font-weight:700;color:var(--huc-muted);">FPP Y TIEMPO RESTANTE</span>
+                <strong id="det-fpp" style="color:var(--huc-accent);font-size:14px;">9 Enero 2027</strong>
+                <span id="det-rem" style="font-size:11px;color:var(--huc-muted);">Faltan 4 sem, 3 d</span>
+              </div>
+              <div class="summary-rows">
+                <span style="font-size:11px;font-weight:700;color:var(--huc-muted);">TRIMESTRE</span>
+                <strong id="det-trim" style="color:var(--huc-navy);font-size:14px;">3er Trimestre</strong>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <!-- PARÁMETROS FETALES -->
+              <div style="background:var(--huc-surface);border:1px solid var(--huc-border);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--huc-border);padding-bottom:8px;">
+                  <h3 style="font-size:14px;font-weight:800;color:var(--huc-navy);">Parámetros Fetales (Editables)</h3>
+                  <span class="tag tag-blue">Biometría</span>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="det-eg-eco">Edad Gestacional Ecográfica</label>
+                    <input id="det-eg-eco" class="input" type="text" value="35 sem + 4 d">
+                  </div>
+                  <div class="field">
+                    <label for="det-dbp">DBP (mm)</label>
+                    <input id="det-dbp" class="input" type="number" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="det-lf">Longitud del Fémur LF (mm)</label>
+                    <input id="det-lf" class="input" type="number" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="det-peso">Peso Fetal Estimado (g)</label>
+                    <input id="det-peso" class="input" type="number" step="1">
+                  </div>
+                  <div class="field">
+                    <label for="det-talla">Talla Fetal Estimada (cm)</label>
+                    <input id="det-talla" class="input" type="number" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="det-ca-p50">Perímetro Abdominal CA P50 (mm)</label>
+                    <input id="det-ca-p50" class="input" type="number" step="1">
+                  </div>
+                  <div class="field">
+                    <label for="det-ca-p5">Perímetro Abdominal Min (P5) mm</label>
+                    <input id="det-ca-p5" class="input" type="number" step="1">
+                  </div>
+                  <div class="field">
+                    <label for="det-ca-p95">Perímetro Abdominal Max (P95) mm</label>
+                    <input id="det-ca-p95" class="input" type="number" step="1">
+                  </div>
+                </div>
+              </div>
+
+              <!-- PARÁMETROS MATERNOS -->
+              <div style="background:var(--huc-surface);border:1px solid var(--huc-border);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--huc-border);padding-bottom:8px;">
+                  <h3 style="font-size:14px;font-weight:800;color:var(--huc-navy);">Parámetros Maternos (Referencia CLAP)</h3>
+                  <span class="tag tag-green">Control Materno</span>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="det-gain-p25">Aumento Peso Min (P25) kg</label>
+                    <input id="det-gain-p25" class="input" type="number" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="det-gain-p90">Aumento Peso Max (P90) kg</label>
+                    <input id="det-gain-p90" class="input" type="number" step="0.1">
+                  </div>
+                  <div class="field">
+                    <label for="det-au-p10">Altura Uterina Min (P10) cm</label>
+                    <input id="det-au-p10" class="input" type="number" step="0.5">
+                  </div>
+                  <div class="field">
+                    <label for="det-au-p90">Altura Uterina Max (P90) cm</label>
+                    <input id="det-au-p90" class="input" type="number" step="0.5">
+                  </div>
+                  <div class="field">
+                    <label for="det-contractions">Contracciones Esperadas / hora</label>
+                    <input id="det-contractions" class="input" type="text">
+                  </div>
+                  <div class="field">
+                    <label for="det-ta-sistolica">PA Sistólica Ref. Min (P5) / Max (P95)</label>
+                    <input id="det-ta-sistolica" class="input" type="text" value="95 – 135 mmHg">
+                  </div>
+                  <div class="field" style="grid-column:span 2;">
+                    <label for="det-ta-diastolica">PA Diastólica Ref. Min (P5) / Max (P95)</label>
+                    <input id="det-ta-diastolica" class="input" type="text" value="55 – 85 mmHg">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PESTAÑA 3: TABLA SEMANAL DE REFERENCIA (SEMANAS 1 A 42)
+           ===================================================================== -->
+      <section id="tab-weeks" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="sub-kicker">Curvas Perinatales CLAP/OPS y Protocolo HUC</div>
+              <h2>Tabla Semanal de Referencia (Semanas 1 a 42)</h2>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="weeks-trimester-filter" class="select" style="padding:5px 10px;font-size:12px;width:auto;">
+                <option value="ALL">Todas las semanas (1–42)</option>
+                <option value="1">1er Trimestre (1–13 sem)</option>
+                <option value="2">2do Trimestre (14–27 sem)</option>
+                <option value="3">3er Trimestre (28–42 sem)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="table-wrap">
+              <table class="huc-table">
+                <thead>
+                  <tr>
+                    <th>Semana</th>
+                    <th>Trimestre</th>
+                    <th>Fecha Est.</th>
+                    <th>DBP (mm)</th>
+                    <th>LF (mm)</th>
+                    <th>CA P5–P95 (mm)</th>
+                    <th>Peso P50 (g)</th>
+                    <th>Talla (cm)</th>
+                    <th>AU P10–P90 (cm)</th>
+                    <th>Hito Clínico HUC</th>
+                  </tr>
+                </thead>
+                <tbody id="weeks-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PESTAÑA 4: CONTROL DE PACIENTES
+           ===================================================================== -->
+      <section id="tab-patients" class="tab-view">
+        <div class="grid-2">
+          <!-- FORMULARIO REGISTRO PACIENTE -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="sub-kicker">Registro Obstétrico Local</div>
+                <h2>Nueva Paciente / Control Prenatal</h2>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="patient-form" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="pat-fullname">Nombre y Apellido *</label>
+                    <input id="pat-fullname" class="input" type="text" required placeholder="Ej. Mariángel Torres">
+                  </div>
+                  <div class="field">
+                    <label for="pat-hc">Cédula / Historia HUC *</label>
+                    <input id="pat-hc" class="input" type="text" required placeholder="Ej. V-25.412.890 / HC-8821">
+                  </div>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="field">
+                    <label for="pat-age">Edad (años) *</label>
+                    <input id="pat-age" class="input" type="number" min="12" max="55" required value="27">
+                  </div>
+                  <div class="field">
+                    <label for="pat-parity">Paridad (G_P_A_C_) *</label>
+                    <input id="pat-parity" class="input" type="text" required placeholder="G2P1A0C0" value="G2P1A0C0">
+                  </div>
+                  <div class="field">
+                    <label for="pat-fur">FUR *</label>
+                    <input id="pat-fur" class="input" type="date" required value="2026-04-04">
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="pat-dating">Método de Datación</label>
+                    <select id="pat-dating" class="select">
+                      <option value="FUR confiable">FUR confiable</option>
+                      <option value="Eco 1er Trimestre">Eco 1er Trimestre</option>
+                      <option value="Eco 2do Trimestre">Eco 2do Trimestre</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="pat-risk">Clasificación de Riesgo</label>
+                    <select id="pat-risk" class="select">
+                      <option value="Bajo Riesgo">Bajo Riesgo</option>
+                      <option value="Alto Riesgo Obstétrico - ARO">Alto Riesgo Obstétrico - ARO</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="pat-notes">Notas Clínicas y Hallazgos</label>
+                  <textarea id="pat-notes" class="textarea" rows="3" placeholder="Antecedentes, patologías asociadas, plan obstétrico..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-navy" style="width:100%;padding:10px;">
+                  Guardar Paciente en Base Local
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- LISTADO Y BUSCADOR DE PACIENTES -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="sub-kicker">Censo de Consulta / Sala de Partos</div>
+                <h2>Pacientes Registradas</h2>
+              </div>
+              <span id="patients-total-badge" class="badge-pill">3 pacientes</span>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <input id="patient-search" class="input" type="text" placeholder="Buscar por nombre o cédula/HC..." style="flex:1;min-width:180px;">
+                <select id="patient-filter" class="select" style="width:auto;">
+                  <option value="ALL">Todos (Trimestre / Riesgo)</option>
+                  <option value="T1">1er Trimestre</option>
+                  <option value="T2">2do Trimestre</option>
+                  <option value="T3">3er Trimestre</option>
+                  <option value="ARO">Solo ARO</option>
+                  <option value="BAJO">Solo Bajo Riesgo</option>
+                </select>
+              </div>
+
+              <div id="patient-list-container" class="patient-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PESTAÑA 5: VISUALIZADOR DICOM (ECO TV Y ECO ABDOMINAL)
+           ===================================================================== -->
+      <section id="tab-dicom" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="sub-kicker">Imagenología Obstétrica y Ginecológica HUC</div>
+              <h2>Visualizador DICOM — Ecografía Transvaginal (Eco TV) y Abdominal</h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <button id="btn-dicom-tv" type="button" class="btn btn-primary btn-sm">Eco Transvaginal (TV)</button>
+              <button id="btn-dicom-abd" type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;">Eco Abdominal</button>
+              <label for="dicom-upload" class="btn btn-outline btn-sm" style="cursor:pointer;">
+                Cargar .DCM / Imagen
+              </label>
+              <input id="dicom-upload" type="file" accept=".dcm,.dicom,application/dicom,image/png,image/jpeg" class="hidden">
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="grid-dicom">
+              <!-- VISOR CANVAS Y HERRAMIENTAS -->
+              <div class="dicom-screen">
+                <div class="dicom-hud-top">
+                  <strong id="dicom-hud-study" style="color:#FFFFFF;">ESTUDIO: ECO TV SAGITAL / CERVICOMETRÍA</strong>
+                  <span id="dicom-hud-meta">MOD: US-TV • 2026-12-09 • HUC</span>
+                </div>
+
+                <div class="dicom-canvas-wrap">
+                  <canvas id="dicom-canvas"></canvas>
+                  <div id="dicom-caliper-label" class="dicom-hud-bottom">
+                    Caliper: Haz clic en Punto A y luego en Punto B para medir (mm)
+                  </div>
+                </div>
+
+                <div class="dicom-sliders">
+                  <div>
+                    <label for="dicom-brightness">Brillo (Level): <span id="val-brightness">0</span></label>
+                    <input id="dicom-brightness" type="range" min="-100" max="100" value="0" style="width:100%;">
+                  </div>
+                  <div>
+                    <label for="dicom-contrast">Contraste (Window): <span id="val-contrast">100</span>%</label>
+                    <input id="dicom-contrast" type="range" min="40" max="220" value="100" style="width:100%;">
+                  </div>
+                  <div>
+                    <label for="dicom-zoom">Zoom: <span id="val-zoom">1.0</span>x</label>
+                    <input id="dicom-zoom" type="range" min="0.5" max="3.0" step="0.1" value="1.0" style="width:100%;">
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:flex-end;">
+                    <button id="btn-dicom-invert" type="button" class="btn btn-sm" style="flex:1;background:rgba(255,255,255,0.16);color:#fff;">Invertir</button>
+                    <button id="btn-dicom-clear-caliper" type="button" class="btn btn-sm" style="flex:1;background:rgba(255,255,255,0.16);color:#fff;">Borrar Regla</button>
+                    <button id="btn-dicom-reset" type="button" class="btn btn-primary btn-sm" style="flex:1;">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PARÁMETROS ECOGRÁFICOS ACTUALIZADOS SEGÚN MODALIDAD -->
+              <div style="background:var(--huc-surface);border:1px solid var(--huc-border);border-radius:var(--radius-md);padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <!-- FORMULARIO ECO TV -->
+                <div id="dicom-form-tv" style="display:flex;flex-direction:column;gap:11px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--huc-border);padding-bottom:8px;">
+                    <h3 style="font-size:14px;font-weight:800;color:var(--huc-navy);">Parámetros Ecografía Transvaginal (Eco TV)</h3>
+                    <span class="tag tag-blue">1er Trim / Cérvix</span>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="tv-cervix">Longitud Cervical (mm)</label>
+                      <input id="tv-cervix" class="input" type="number" step="0.1" value="32.5">
+                    </div>
+                    <div class="field">
+                      <label for="tv-funneling">Signo del Embudo (Funneling)</label>
+                      <select id="tv-funneling" class="select">
+                        <option value="Ausente (OCI cerrado en T)">Ausente (OCI cerrado en T)</option>
+                        <option value="Leve (Forma en Y)">Leve (Forma en Y)</option>
+                        <option value="Moderado (Forma en V)">Moderado (Forma en V)</option>
+                        <option value="Severo (Forma en U)">Severo (Forma en U)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div id="tv-cervix-alert" class="alert-banner alert-ok">
+                    Longitud cervical conservada (≥ 25 mm). Bajo riesgo de parto pretérmino espontáneo.
+                  </div>
+
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="tv-gs">Saco Gestacional (mm)</label>
+                      <input id="tv-gs" class="input" type="number" step="0.1" value="24.0">
+                    </div>
+                    <div class="field">
+                      <label for="tv-lcc">LCC Embrionaria (mm)</label>
+                      <input id="tv-lcc" class="input" type="number" step="0.1" value="14.2">
+                    </div>
+                    <div class="field">
+                      <label for="tv-yolk">Vesícula Vitelina (mm)</label>
+                      <input id="tv-yolk" class="input" type="number" step="0.1" value="3.8">
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="tv-fcf">FC Embrionaria (lpm)</label>
+                      <input id="tv-fcf" class="input" type="number" value="154">
+                    </div>
+                    <div class="field">
+                      <label for="tv-endometrium">Grosor Endometrial / Cuerpo Lúteo</label>
+                      <input id="tv-endometrium" class="input" type="text" value="Decidua 16 mm • CL ovario der. 18 mm">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FORMULARIO ECO ABDOMINAL -->
+                <div id="dicom-form-abd" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--huc-border);padding-bottom:8px;">
+                    <h3 style="font-size:14px;font-weight:800;color:var(--huc-navy);">Parámetros Ecografía Obstétrica Abdominal</h3>
+                    <span class="tag tag-green">Hadlock IV</span>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="abd-dbp">DBP (mm)</label>
+                      <input id="abd-dbp" class="input" type="number" step="0.1" value="88.0">
+                    </div>
+                    <div class="field">
+                      <label for="abd-cc">Circunferencia Cefálica CC (mm)</label>
+                      <input id="abd-cc" class="input" type="number" step="0.1" value="318.0">
+                    </div>
+                    <div class="field">
+                      <label for="abd-ca">Circunferencia Abdominal CA (mm)</label>
+                      <input id="abd-ca" class="input" type="number" step="0.1" value="312.0">
+                    </div>
+                    <div class="field">
+                      <label for="abd-lf">Longitud del Fémur LF (mm)</label>
+                      <input id="abd-lf" class="input" type="number" step="0.1" value="69.0">
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="abd-hadlock">Peso Fetal Hadlock (g)</label>
+                      <input id="abd-hadlock" class="input" type="number" readonly value="2615">
+                    </div>
+                    <div class="field">
+                      <label for="abd-ila">ILA / Bolsillo Vertical Máx (cm)</label>
+                      <input id="abd-ila" class="input" type="text" value="ILA 14,2 cm • BVM 5,4 cm">
+                    </div>
+                  </div>
+
+                  <div class="form-grid-3">
+                    <div class="field">
+                      <label for="abd-placenta">Placenta / Grannum</label>
+                      <input id="abd-placenta" class="input" type="text" value="Anterior • Grado II">
+                    </div>
+                    <div class="field">
+                      <label for="abd-fcf">FCF (lpm)</label>
+                      <input id="abd-fcf" class="input" type="number" value="144">
+                    </div>
+                    <div class="field">
+                      <label for="abd-pres">Presentación / Situación</label>
+                      <select id="abd-pres" class="select">
+                        <option value="Cefálica / Longitudinal">Cefálica / Longitudinal</option>
+                        <option value="Podálica / Longitudinal">Podálica / Longitudinal</option>
+                        <option value="Transversa">Transversa</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="btn-attach-dicom" type="button" class="btn btn-navy" style="width:100%;padding:10px;">
+                  Adjuntar Reporte Ecográfico a Paciente Activa
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- =========================================================================
+       LÓGICA JAVASCRIPT ÚNICA, ORDENADA Y SIN DEPENDENCIAS EXTERNAS
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. CONSTANTES Y TABLA DE BIOMETRÍA FETAL/MATERNA (SEMANAS 1–42)
+         ----------------------------------------------------------------------- */
+      const STORAGE_USERS = 'huc_gestograma_users_v2';
+      const STORAGE_SESSION = 'huc_gestograma_session_v2';
+      const STORAGE_PATIENTS = 'huc_gestograma_patients_v2';
+
+      const MONTHS_SHORT = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+      const MONTHS_FULL = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const MS_DAY = 86400000;
+
+      // Curvas biométricas semanales (1 a 42)
+      const WEEKLY_REFERENCE = [
+        null,
+        { w: 1,  dbp: null, lf: null, ca5: null, ca50: null, ca95: null, peso: null, talla: null, au10: null, au90: null, contr: '0/h', hito: 'Fase folicular / Inicio ciclo menstrual' },
+        { w: 2,  dbp: null, lf: null, ca5: null, ca50: null, ca95: null, peso: null, talla: null, au10: null, au90: null, contr: '0/h', hito: 'Ovulación y fecundación esperada' },
+        { w: 3,  dbp: null, lf: null, ca5: null, ca50: null, ca95: null, peso: null, talla: null, au10: null, au90: null, contr: '0/h', hito: 'Implantación del blastocisto' },
+        { w: 4,  dbp: null, lf: null, ca5: null, ca50: null, ca95: null, peso: null, talla: 0.2,  au10: null, au90: null, contr: '0/h', hito: 'Prueba Beta-hCG positiva; inicio ácido fólico' },
+        { w: 5,  dbp: null, lf: null, ca5: null, ca50: null, ca95: null, peso: 1,    talla: 0.4,  au10: null, au90: null, contr: '0/h', hito: 'Saco gestacional intrauterino visible por Eco TV' },
+        { w: 6,  dbp: 4,    lf: 2,    ca5: 8,    ca50: 11,   ca95: 14,   peso: 2,    talla: 0.6,  au10: null, au90: null, contr: '0/h', hito: 'Actividad cardíaca embrionaria visible en Eco TV' },
+        { w: 7,  dbp: 6,    lf: 3,    ca5: 11,   ca50: 15,   ca95: 19,   peso: 4,    talla: 1.0,  au10: null, au90: null, contr: '0/h', hito: 'Datación precisa por LCC (Eco TV)' },
+        { w: 8,  dbp: 9,    lf: 4,    ca5: 15,   ca50: 20,   ca95: 25,   peso: 8,    talla: 1.6,  au10: null, au90: null, contr: '0/h', hito: 'Primera consulta prenatal y perfil de laboratorio' },
+        { w: 9,  dbp: 11,   lf: 5,    ca5: 20,   ca50: 26,   ca95: 32,   peso: 14,   talla: 2.3,  au10: null, au90: null, contr: '0/h', hito: 'Fin período embrionario temprano' },
+        { w: 10, dbp: 13,   lf: 6,    ca5: 26,   ca50: 33,   ca95: 40,   peso: 23,   talla: 3.1,  au10: null, au90: null, contr: '0/h', hito: 'Inicio período fetal' },
+        { w: 11, dbp: 16,   lf: 7,    ca5: 34,   ca50: 42,   ca95: 50,   peso: 35,   talla: 4.1,  au10: null, au90: null, contr: '0/h', hito: 'Inicio ventana Tamizaje Genético 1er Trimestre' },
+        { w: 12, dbp: 20,   lf: 9,    ca5: 45,   ca50: 55,   ca95: 65,   peso: 52,   talla: 5.4,  au10: null, au90: null, contr: '0–1/h', hito: 'Eco TN + Hueso nasal + Doppler arterias uterinas' },
+        { w: 13, dbp: 24,   lf: 11,   ca5: 56,   ca50: 68,   ca95: 80,   peso: 73,   talla: 7.4,  au10: null, au90: null, contr: '0–1/h', hito: 'Cierre de ventana cromosómica 1er trimestre' },
+        { w: 14, dbp: 27,   lf: 14,   ca5: 68,   ca50: 81,   ca95: 94,   peso: 100,  talla: 14.5, au10: 10.0, au90: 14.0, contr: '0–1/h', hito: 'Inicio 2do Trimestre; cerclaje indicado si insuficiencia' },
+        { w: 15, dbp: 31,   lf: 17,   ca5: 80,   ca50: 94,   ca95: 108,  peso: 130,  talla: 15.6, au10: 11.0, au90: 15.0, contr: '0–1/h', hito: 'Control prenatal mensual' },
+        { w: 16, dbp: 34,   lf: 21,   ca5: 92,   ca50: 108,  ca95: 124,  peso: 168,  talla: 16.8, au10: 12.0, au90: 16.0, contr: '1/h',   hito: 'Suplementación hierro elemental y calcio' },
+        { w: 17, dbp: 38,   lf: 24,   ca5: 103,  ca50: 120,  ca95: 137,  peso: 215,  talla: 18.2, au10: 13.0, au90: 17.5, contr: '1/h',   hito: 'Percepción movimientos fetales en multíparas' },
+        { w: 18, dbp: 41,   lf: 27,   ca5: 114,  ca50: 132,  ca95: 150,  peso: 265,  talla: 20.0, au10: 14.5, au90: 19.0, contr: '1–2/h', hito: 'Inicio ventana Ecografía Morfológica' },
+        { w: 19, dbp: 45,   lf: 30,   ca5: 125,  ca50: 144,  ca95: 163,  peso: 325,  talla: 22.5, au10: 16.0, au90: 20.0, contr: '1–2/h', hito: 'Evaluación anatómica detallada' },
+        { w: 20, dbp: 48,   lf: 33,   ca5: 135,  ca50: 155,  ca95: 175,  peso: 395,  talla: 25.0, au10: 17.0, au90: 21.0, contr: '1–2/h', hito: 'Eco Morfológica + Cervicometría TV de tamizaje' },
+        { w: 21, dbp: 51,   lf: 36,   ca5: 145,  ca50: 166,  ca95: 187,  peso: 475,  talla: 26.5, au10: 18.0, au90: 22.0, contr: '1–2/h', hito: 'Vigilancia longitud cervical' },
+        { w: 22, dbp: 55,   lf: 39,   ca5: 155,  ca50: 177,  ca95: 199,  peso: 565,  talla: 27.8, au10: 19.0, au90: 23.0, contr: '2/h',   hito: 'Cierre habitual de estudio morfológico' },
+        { w: 23, dbp: 58,   lf: 41,   ca5: 165,  ca50: 188,  ca95: 211,  peso: 665,  talla: 29.0, au10: 20.0, au90: 24.0, contr: '2/h',   hito: 'Umbral de viabilidad perinatal extrema' },
+        { w: 24, dbp: 61,   lf: 44,   ca5: 175,  ca50: 198,  ca95: 221,  peso: 775,  talla: 30.2, au10: 21.0, au90: 25.0, contr: '2–3/h', hito: 'Inicio tamizaje PTOG 75g diabetes gestacional' },
+        { w: 25, dbp: 64,   lf: 47,   ca5: 185,  ca50: 209,  ca95: 233,  peso: 900,  talla: 32.0, au10: 22.0, au90: 26.0, contr: '2–3/h', hito: 'Control hematología y urocultivo 2do trimestre' },
+        { w: 26, dbp: 67,   lf: 49,   ca5: 195,  ca50: 220,  ca95: 245,  peso: 1035, talla: 34.0, au10: 23.0, au90: 27.0, contr: '3/h',   hito: 'Evaluación curva tolerancia glucosada' },
+        { w: 27, dbp: 70,   lf: 52,   ca5: 205,  ca50: 230,  ca95: 255,  peso: 1185, talla: 36.0, au10: 24.0, au90: 28.0, contr: '3/h',   hito: 'Cierre de 2do Trimestre' },
+        { w: 28, dbp: 73,   lf: 54,   ca5: 215,  ca50: 241,  ca95: 267,  peso: 1345, talla: 37.6, au10: 25.0, au90: 29.0, contr: '3–4/h', hito: 'Inicio 3er Trimestre • Inmunoglobulina Anti-D (Rh-)' },
+        { w: 29, dbp: 75,   lf: 56,   ca5: 225,  ca50: 251,  ca95: 277,  peso: 1515, talla: 39.0, au10: 26.0, au90: 30.0, contr: '3–4/h', hito: 'Control prenatal quincenal' },
+        { w: 30, dbp: 78,   lf: 58,   ca5: 235,  ca50: 262,  ca95: 289,  peso: 1700, talla: 40.2, au10: 26.5, au90: 30.5, contr: '4/h',   hito: 'Vacunación Tdap materna (27–36 sem)' },
+        { w: 31, dbp: 80,   lf: 60,   ca5: 245,  ca50: 272,  ca95: 299,  peso: 1895, talla: 41.4, au10: 27.0, au90: 31.5, contr: '4/h',   hito: 'Vigilancia movimientos fetales diarios' },
+        { w: 32, dbp: 82,   lf: 62,   ca5: 255,  ca50: 283,  ca95: 311,  peso: 2105, talla: 42.6, au10: 28.0, au90: 32.0, contr: '4–5/h', hito: 'Ecografía crecimiento fetal 3er trimestre + ILA' },
+        { w: 33, dbp: 84,   lf: 64,   ca5: 265,  ca50: 293,  ca95: 321,  peso: 2310, talla: 43.8, au10: 28.5, au90: 32.5, contr: '5/h',   hito: 'Evaluación presentación fetal y placenta' },
+        { w: 34, dbp: 86,   lf: 66,   ca5: 274,  ca50: 303,  ca95: 332,  peso: 2510, talla: 45.0, au10: 29.0, au90: 33.5, contr: '5–6/h', hito: 'Inicio ventana Pretérmino Tardío (34+0 – 36+6)' },
+        { w: 35, dbp: 88,   lf: 68,   ca5: 282,  ca50: 313,  ca95: 344,  peso: 2710, talla: 46.2, au10: 30.0, au90: 34.5, contr: '6/h',   hito: 'Cultivo vaginorrectal Estreptococo Grupo B (35–37s)' },
+        { w: 36, dbp: 90,   lf: 70,   ca5: 292,  ca50: 323,  ca95: 354,  peso: 2910, talla: 47.4, au10: 31.0, au90: 35.0, contr: '6–7/h', hito: 'Inicio controles semanales; versión cefálica si podálica' },
+        { w: 37, dbp: 91,   lf: 72,   ca5: 301,  ca50: 333,  ca95: 365,  peso: 3100, talla: 48.6, au10: 31.5, au90: 35.5, contr: '7–8/h', hito: 'Embarazo a Término Precoz (37+0 – 38+6)' },
+        { w: 38, dbp: 93,   lf: 73,   ca5: 310,  ca50: 343,  ca95: 376,  peso: 3280, talla: 49.8, au10: 32.0, au90: 36.0, contr: '8/h',   hito: 'Evaluación pelvis materna y Bishop cervical' },
+        { w: 39, dbp: 94,   lf: 75,   ca5: 318,  ca50: 352,  ca95: 386,  peso: 3450, talla: 50.5, au10: 32.5, au90: 36.5, contr: '8–10/h', hito: 'Embarazo a Término Completo (39+0 – 40+6)' },
+        { w: 40, dbp: 95,   lf: 76,   ca5: 325,  ca50: 360,  ca95: 395,  peso: 3600, talla: 51.2, au10: 33.0, au90: 37.0, contr: '10/h',  hito: 'Fecha Probable de Parto (FPP); monitoreo NST + ILA' },
+        { w: 41, dbp: 96,   lf: 77,   ca5: 332,  ca50: 368,  ca95: 404,  peso: 3740, talla: 51.8, au10: 33.0, au90: 37.5, contr: '10–12/h', hito: 'Término Tardío (41+0 – 41+6); programar inducción' },
+        { w: 42, dbp: 97,   lf: 78,   ca5: 338,  ca50: 375,  ca95: 412,  peso: 3860, talla: 52.3, au10: 33.0, au90: 38.0, contr: '12/h',  hito: 'Embarazo Postérmino (≥42+0); interrupción indicada' }
+      ];
+
+      /* -----------------------------------------------------------------------
+         2. ESTADO GLOBAL DE LA APLICACIÓN
+         ----------------------------------------------------------------------- */
+      const appState = {
+        currentUser: null,
+        authMode: 'login',
+        todayDate: new Date(2026, 11, 9, 12, 0, 0, 0),
+        furDate: new Date(2026, 3, 4, 12, 0, 0, 0),
+        calcMode: 'fur',
+        wheelAngleDeg: 0,
+        isDraggingWheel: false,
+        dragStartPtrAngle: 0,
+        dragStartWheelAngle: 0,
+        activePatientId: 'pat-huc-1',
+        dicomModality: 'tv',
+        dicomImage: null,
+        dicomBrightness: 0,
+        dicomContrast: 100,
+        dicomZoom: 1.0,
+        dicomInvert: false,
+        caliperA: null,
+        caliperB: null
+      };
+
+      /* -----------------------------------------------------------------------
+         3. UTILIDADES DE FECHAS Y NOTIFICACIONES
+         ----------------------------------------------------------------------- */
+      function normalizeDate(d) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0, 0);
+      }
+
+      function addDays(date, days) {
+        return normalizeDate(new Date(date.getFullYear(), date.getMonth(), date.getDate() + Math.round(days), 12, 0, 0, 0));
+      }
+
+      function diffDays(endDate, startDate) {
+        return Math.round((normalizeDate(endDate).getTime() - normalizeDate(startDate).getTime()) / MS_DAY);
+      }
+
+      function formatISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseISO(isoStr) {
+        if (!isoStr || typeof isoStr !== 'string') return null;
+        const parts = isoStr.split('-').map(Number);
+        if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+      }
+
+      function formatLongDate(date) {
+        return `${date.getDate()} ${MONTHS_FULL[date.getMonth()]} ${date.getFullYear()}`;
+      }
+
+      function formatShortDate(date) {
+        return `${String(date.getDate()).padStart(2, '0')} ${MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+      }
+
+      function dateToDay365(date) {
+        const m = date.getMonth();
+        const d = Math.min(date.getDate(), DAYS_IN_MONTH[m]);
+        let doy = 0;
+        for (let i = 0; i < m; i++) doy += DAYS_IN_MONTH[i];
+        doy += (d - 1);
+        return ((doy % 365) + 365) % 365;
+      }
+
+      function day365ToAngle(doy) {
+        return ((doy + 0.5) / 365) * 360;
+      }
+
+      function angleToDay365(deg) {
+        const norm = ((deg % 360) + 360) % 360;
+        return ((Math.round((norm / 360) * 365 - 0.5) % 365) + 365) % 365;
+      }
+
+      function day365ToDate(doy, year) {
+        let rem = ((doy % 365) + 365) % 365;
+        for (let m = 0; m < 12; m++) {
+          if (rem < DAYS_IN_MONTH[m]) {
+            return new Date(year, m, rem + 1, 12, 0, 0, 0);
+          }
+          rem -= DAYS_IN_MONTH[m];
+        }
+        return new Date(year, 11, 31, 12, 0, 0, 0);
+      }
+
+      function showToast(text) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const div = document.createElement('div');
+        div.className = 'toast-msg';
+        div.textContent = text;
+        stack.appendChild(div);
+        setTimeout(() => {
+          div.style.opacity = '0';
+          div.style.transition = 'opacity 0.2s';
+          setTimeout(() => div.remove(), 220);
+        }, 2800);
+      }
+
+      /* -----------------------------------------------------------------------
+         4. ALMACENAMIENTO LOCAL: USUARIOS (loadUsers / saveUsers)
+         ----------------------------------------------------------------------- */
+      function loadUsers() {
+        const defaultUsers = [
+          {
+            username: 'residente.huc',
+            password: 'huc2026',
+            fullName: 'Dr. Andrés Villalobos',
+            mpps: 'V-21.845.320 • MPPS 138420',
+            year: 'R2 Ginecobstetricia'
+          }
+        ];
+        try {
+          const raw = localStorage.getItem(STORAGE_USERS);
+          if (!raw) {
+            saveUsers(defaultUsers);
+            return defaultUsers;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            saveUsers(defaultUsers);
+            return defaultUsers;
+          }
+          return parsed;
+        } catch (err) {
+          return defaultUsers;
+        }
+      }
+
+      function saveUsers(usersList) {
+        try {
+          localStorage.setItem(STORAGE_USERS, JSON.stringify(usersList));
+        } catch (err) {
+          // Fallback silencioso si almacenamiento está restringido
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         5. ALMACENAMIENTO LOCAL: PACIENTES (loadPatients / savePatients)
+         ----------------------------------------------------------------------- */
+      function loadPatients() {
+        const seededPatients = [
+          {
+            id: 'pat-huc-1',
+            fullName: 'Mariángel Carolina Torres',
+            hc: 'V-25.412.890 / HC-8821',
+            age: 27,
+            parity: 'G2P1A0C0',
+            furISO: '2026-04-04',
+            datingMethod: 'FUR confiable',
+            risk: 'Bajo Riesgo',
+            notes: 'Control prenatal regular en consulta externa HUC. Grupo O Rh+. Serologías negativas.'
+          },
+          {
+            id: 'pat-huc-2',
+            fullName: 'Yusbelys del Valle Mendoza',
+            hc: 'V-22.904.115 / HC-9104',
+            age: 34,
+            parity: 'G3P1A1C0',
+            furISO: '2026-06-28',
+            datingMethod: 'Eco 1er Trimestre',
+            risk: 'Alto Riesgo Obstétrico - ARO',
+            notes: 'Antecedente de hipertensión gestacional. En profilaxis con AAS 100 mg/día.'
+          },
+          {
+            id: 'pat-huc-3',
+            fullName: 'Génesis Valentina Salazar',
+            hc: 'V-28.119.402 / HC-9347',
+            age: 22,
+            parity: 'G1P0A0C0',
+            furISO: '2026-09-25',
+            datingMethod: 'Eco 1er Trimestre',
+            risk: 'Bajo Riesgo',
+            notes: 'Primigesta. Tamizaje genético 1er trimestre programado.'
+          }
+        ];
+
+        try {
+          const raw = localStorage.getItem(STORAGE_PATIENTS);
+          if (!raw) {
+            savePatients(seededPatients);
+            return seededPatients;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) {
+            savePatients(seededPatients);
+            return seededPatients;
+          }
+          return parsed;
+        } catch (err) {
+          return seededPatients;
+        }
+      }
+
+      function savePatients(patientsList) {
+        try {
+          localStorage.setItem(STORAGE_PATIENTS, JSON.stringify(patientsList));
+        } catch (err) {
+          // Fallback silencioso
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         6. MÓDULO DE AUTENTICACIÓN DE RESIDENTES (initAuth)
+         ----------------------------------------------------------------------- */
+      function updateResidentHeaderUI() {
+        const nameEl = document.getElementById('sidebar-res-name');
+        const metaEl = document.getElementById('sidebar-res-meta');
+        if (appState.currentUser) {
+          nameEl.textContent = appState.currentUser.fullName;
+          metaEl.textContent = `${appState.currentUser.year} • ${appState.currentUser.username}`;
+        } else {
+          nameEl.textContent = 'Residente de Guardia';
+          metaEl.textContent = 'Modo Consulta Libre • HUC';
+        }
+      }
+
+      function initAuth() {
+        const users = loadUsers();
+        const modal = document.getElementById('auth-modal');
+        const tabLogin = document.getElementById('auth-tab-login');
+        const tabRegister = document.getElementById('auth-tab-register');
+        const regFields = document.getElementById('auth-register-fields');
+        const submitBtn = document.getElementById('auth-submit-btn');
+        const errorBox = document.getElementById('auth-error-msg');
+        const form = document.getElementById('auth-form');
+
+        try {
+          const savedSession = localStorage.getItem(STORAGE_SESSION);
+          if (savedSession) {
+            appState.currentUser = JSON.parse(savedSession);
+            modal.classList.add('hidden');
+          }
+        } catch (err) {}
+
+        updateResidentHeaderUI();
+
+        tabLogin.addEventListener('click', () => {
+          appState.authMode = 'login';
+          tabLogin.classList.add('active');
+          tabRegister.classList.remove('active');
+          regFields.classList.add('hidden');
+          errorBox.classList.add('hidden');
+          submitBtn.textContent = 'Iniciar Sesión en el Servicio';
+        });
+
+        tabRegister.addEventListener('click', () => {
+          appState.authMode = 'register';
+          tabRegister.classList.add('active');
+          tabLogin.classList.remove('active');
+          regFields.classList.remove('hidden');
+          errorBox.classList.add('hidden');
+          submitBtn.textContent = 'Registrar Residente e Ingresar';
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          errorBox.classList.add('hidden');
+          const username = document.getElementById('auth-user').value.trim();
+          const password = document.getElementById('auth-pass').value.trim();
+          const currentUsers = loadUsers();
+
+          if (appState.authMode === 'login') {
+            const match = currentUsers.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+            if (!match) {
+              errorBox.textContent = 'Usuario o contraseña incorrectos. Prueba con residente.huc / huc2026.';
+              errorBox.classList.remove('hidden');
+              return;
+            }
+            appState.currentUser = match;
+            try { localStorage.setItem(STORAGE_SESSION, JSON.stringify(match)); } catch (err) {}
+            updateResidentHeaderUI();
+            modal.classList.add('hidden');
+            showToast(`Bienvenido(a), ${match.fullName}`);
+          } else {
+            const fullName = document.getElementById('reg-fullname').value.trim();
+            const mpps = document.getElementById('reg-mpps').value.trim();
+            const year = document.getElementById('reg-year').value;
+            if (!fullName || !mpps || !username || !password) {
+              errorBox.textContent = 'Completa todos los campos obligatorios para registrar al residente.';
+              errorBox.classList.remove('hidden');
+              return;
+            }
+            if (currentUsers.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+              errorBox.textContent = 'Ese nombre de usuario ya está registrado.';
+              errorBox.classList.remove('hidden');
+              return;
+            }
+            const newUser = { username, password, fullName, mpps, year };
+            currentUsers.push(newUser);
+            saveUsers(currentUsers);
+            appState.currentUser = newUser;
+            try { localStorage.setItem(STORAGE_SESSION, JSON.stringify(newUser)); } catch (err) {}
+            updateResidentHeaderUI();
+            modal.classList.add('hidden');
+            showToast(`Residente registrado: ${fullName}`);
+          }
+        });
+
+        document.getElementById('btn-guard-quick-login').addEventListener('click', () => {
+          const demo = loadUsers()[0];
+          appState.currentUser = demo;
+          try { localStorage.setItem(STORAGE_SESSION, JSON.stringify(demo)); } catch (err) {}
+          updateResidentHeaderUI();
+          modal.classList.add('hidden');
+          showToast(`Acceso rápido: ${demo.fullName}`);
+        });
+
+        document.getElementById('btn-close-auth').addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+
+        document.getElementById('btn-open-auth').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+          appState.currentUser = null;
+          try { localStorage.removeItem(STORAGE_SESSION); } catch (err) {}
+          updateResidentHeaderUI();
+          modal.classList.remove('hidden');
+          showToast('Sesión cerrada');
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         7. CÁLCULO DE BIOMETRÍA POR EDAD GESTACIONAL (INTERPOLACIÓN)
+         ----------------------------------------------------------------------- */
+      function getBiometryForEG(weeks, days) {
+        const wClamped = Math.max(1, Math.min(42, weeks));
+        const wNext = Math.min(42, wClamped + 1);
+        const cur = WEEKLY_REFERENCE[wClamped];
+        const nxt = WEEKLY_REFERENCE[wNext];
+        const frac = days / 7;
+
+        const lerp = (a, b, dec = 0) => {
+          if (a === null || a === undefined) return null;
+          const bVal = (b === null || b === undefined) ? a : b;
+          const val = a + (bVal - a) * frac;
+          return dec > 0 ? Number(val.toFixed(dec)) : Math.round(val);
+        };
+
+        const dbp = lerp(cur.dbp, nxt.dbp, 0);
+        const lf = lerp(cur.lf, nxt.lf, 0);
+        const ca5 = lerp(cur.ca5, nxt.ca5, 0);
+        const ca50 = lerp(cur.ca50, nxt.ca50, 0);
+        const ca95 = lerp(cur.ca95, nxt.ca95, 0);
+        const peso = lerp(cur.peso, nxt.peso, 0);
+        const talla = lerp(cur.talla, nxt.talla, 1);
+        const au10 = lerp(cur.au10, nxt.au10, 1);
+        const au90 = lerp(cur.au90, nxt.au90, 1);
+        const gain25 = Number((Math.max(0, (weeks + frac - 6) * 0.28)).toFixed(1));
+        const gain90 = Number((Math.max(0.5, (weeks + frac - 4) * 0.45)).toFixed(1));
+
+        return {
+          dbp, lf, ca5, ca50, ca95, peso, talla, au10, au90,
+          gain25, gain90,
+          contr: cur.contr,
+          hito: cur.hito
+        };
+      }
+
+      /* -----------------------------------------------------------------------
+         8. RUEDA SVG DEL GESTOGRAMA (initGestogram)
+         ----------------------------------------------------------------------- */
+      function polarToXY(angleDeg, r) {
+        const rad = ((angleDeg - 90) * Math.PI) / 180;
+        return { x: r * Math.cos(rad), y: r * Math.sin(rad) };
+      }
+
+      function createSectorPath(rIn, rOut, aStart, aEnd) {
+        const span = (((aEnd - aStart) % 360) + 360) % 360;
+        const largeArc = span > 180 ? 1 : 0;
+        const p1In = polarToXY(aStart, rIn);
+        const p1Out = polarToXY(aStart, rOut);
+        const p2Out = polarToXY(aEnd, rOut);
+        const p2In = polarToXY(aEnd, rIn);
+        return `M ${p1Out.x.toFixed(2)} ${p1Out.y.toFixed(2)} A ${rOut} ${rOut} 0 ${largeArc} 1 ${p2Out.x.toFixed(2)} ${p2Out.y.toFixed(2)} L ${p2In.x.toFixed(2)} ${p2In.y.toFixed(2)} A ${rIn} ${rIn} 0 ${largeArc} 0 ${p1In.x.toFixed(2)} ${p1In.y.toFixed(2)} Z`;
+      }
+
+      function makeSvgEl(tag, attrs) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const key in attrs) {
+          el.setAttribute(key, attrs[key]);
+        }
+        return el;
+      }
+
+      function renderGestogramWheels() {
+        const outerG = document.getElementById('outer-wheel');
+        const innerG = document.getElementById('inner-wheel');
+        outerG.innerHTML = '';
+        innerG.innerHTML = '';
+
+        // 1. DISCO EXTERIOR FIJO (365 DÍAS / 12 MESES)
+        outerG.appendChild(makeSvgEl('circle', { cx: 0, cy: 0, r: 298, fill: '#FFFFFF', stroke: '#0B2D71', 'stroke-width': '3.5' }));
+        outerG.appendChild(makeSvgEl('circle', { cx: 0, cy: 0, r: 262, fill: '#F8FAFC', stroke: '#CBD5E1', 'stroke-width': '1.5' }));
+
+        let dayAcc = 0;
+        for (let m = 0; m < 12; m++) {
+          const daysM = DAYS_IN_MONTH[m];
+          const aStart = (dayAcc / 365) * 360;
+          const aEnd = ((dayAcc + daysM) / 365) * 360;
+          const aMid = (aStart + aEnd) / 2;
+
+          outerG.appendChild(makeSvgEl('path', {
+            d: createSectorPath(279, 297, aStart, aEnd),
+            fill: m % 2 === 0 ? '#0B2D71' : '#143F96',
+            stroke: '#FFFFFF',
+            'stroke-width': '1'
+          }));
+
+          outerG.appendChild(makeSvgEl('path', {
+            d: createSectorPath(262, 279, aStart, aEnd),
+            fill: m % 2 === 0 ? '#E0F2FE' : '#BAE6FD',
+            stroke: '#94A3B8',
+            'stroke-width': '0.8'
+          }));
+
+          const mPos = polarToXY(aMid, 288);
+          const mRot = (aMid > 90 && aMid < 270) ? aMid + 180 : aMid;
+          const mText = makeSvgEl('text', {
+            x: mPos.x, y: mPos.y, fill: '#FFFFFF', 'font-size': '9.5', 'font-weight': '800',
+            'text-anchor': 'middle', 'dominant-baseline': 'central',
+            transform: `rotate(${mRot}, ${mPos.x}, ${mPos.y})`
+          });
+          mText.textContent = MONTHS_SHORT[m];
+          outerG.appendChild(mText);
+
+          for (let d = 1; d <= daysM; d++) {
+            const dAngle = ((dayAcc + d - 0.5) / 365) * 360;
+            const isFive = (d === 5 || d === 10 || d === 15 || d === 20 || d === 25 || d === 30);
+            const pTick1 = polarToXY(dAngle, isFive ? 273 : 275.5);
+            const pTick2 = polarToXY(dAngle, 279);
+            outerG.appendChild(makeSvgEl('line', {
+              x1: pTick1.x, y1: pTick1.y, x2: pTick2.x, y2: pTick2.y,
+              stroke: '#0B2D71', 'stroke-width': isFive ? '1.3' : '0.6'
+            }));
+
+            if (isFive) {
+              const dPos = polarToXY(dAngle, 267.5);
+              const dRot = (dAngle > 90 && dAngle < 270) ? dAngle + 180 : dAngle;
+              const dText = makeSvgEl('text', {
+                x: dPos.x, y: dPos.y, fill: '#0B2D71', 'font-size': '7', 'font-weight': '700',
+                'text-anchor': 'middle', 'dominant-baseline': 'central',
+                transform: `rotate(${dRot}, ${dPos.x}, ${dPos.y})`
+              });
+              dText.textContent = String(d);
+              outerG.appendChild(dText);
+            }
+          }
+          dayAcc += daysM;
+        }
+
+        // 2. DISCO INTERIOR GIRATORIO (SEMANAS 1–42 Y BIOMETRÍA)
+        innerG.appendChild(makeSvgEl('circle', { cx: 0, cy: 0, r: 256, fill: '#FFFFFF', stroke: '#0088E8', 'stroke-width': '2.5' }));
+
+        // Sector sombreado rosado/coral de gestación hasta el Parto (280 días)
+        const angleFPP = (280 / 365) * 360;
+        innerG.appendChild(makeSvgEl('path', {
+          d: createSectorPath(64, 255, 0, angleFPP),
+          fill: '#FDA4AF',
+          'fill-opacity': '0.26'
+        }));
+
+        for (let w = 1; w <= 42; w++) {
+          const a1 = (((w - 1) * 7) / 365) * 360;
+          const a2 = ((w * 7) / 365) * 360;
+          const aMid = (a1 + a2) / 2;
+          const ref = WEEKLY_REFERENCE[w];
+          const isTerm = (w >= 37 && w <= 41);
+
+          // Anillo 1: Semanas (r: 222..255)
+          innerG.appendChild(makeSvgEl('path', {
+            d: createSectorPath(222, 255, a1, a2),
+            fill: isTerm ? '#A7F3D0' : (w % 2 === 0 ? '#E0F2FE' : '#F0F9FF'),
+            stroke: '#CBD5E1', 'stroke-width': '0.6'
+          }));
+
+          // Anillo 2: DBP mm (r: 192..222)
+          innerG.appendChild(makeSvgEl('path', {
+            d: createSectorPath(192, 222, a1, a2),
+            fill: w % 2 === 0 ? '#FCE7F3' : '#FDF2F8',
+            stroke: '#E2E8F0', 'stroke-width': '0.5'
+          }));
+
+          // Anillo 3: Fémur LF mm (r: 162..192)
+          innerG.appendChild(makeSvgEl('path', {
+            d: createSectorPath(162, 192, a1, a2),
+            fill: w % 2 === 0 ? '#FEF3C7' : '#FFFBEB',
+            stroke: '#E2E8F0', 'stroke-width': '0.5'
+          }));
+
+          // Anillo 4: Peso g (r: 128..162)
+          innerG.appendChild(makeSvgEl('path', {
+            d: createSectorPath(128, 162, a1, a2),
+            fill: w % 2 === 0 ? '#EDE9FE' : '#F5F3FF',
+            stroke: '#E2E8F0', 'stroke-width': '0.5'
+          }));
+
+          // Anillo 5: Talla cm (r: 96..128)
+          innerG.appendChild(makeSvgEl('path', {
+            d: createSectorPath(96, 128, a1, a2),
+            fill: w % 2 === 0 ? '#DCFCE7' : '#F0FDF4',
+            stroke: '#E2E8F0', 'stroke-width': '0.5'
+          }));
+
+          const rot = (aMid > 90 && aMid < 270) ? aMid + 180 : aMid;
+          const placeVal = (r, txt, size, weight, color) => {
+            const p = polarToXY(aMid, r);
+            const t = makeSvgEl('text', {
+              x: p.x, y: p.y, fill: color, 'font-size': size, 'font-weight': weight,
+              'text-anchor': 'middle', 'dominant-baseline': 'central',
+              transform: `rotate(${rot}, ${p.x}, ${p.y})`
+            });
+            t.textContent = txt;
+            innerG.appendChild(t);
+          };
+
+          placeVal(238.5, String(w), '8.5', '800', w === 40 ? '#0088E8' : '#0B2D71');
+          if (ref.dbp !== null) placeVal(207, String(ref.dbp), '7', '700', '#9D174D');
+          if (ref.lf !== null) placeVal(177, String(ref.lf), '7', '700', '#92400E');
+          if (ref.peso !== null && (w % 2 === 0 || w >= 33)) placeVal(145, String(ref.peso), '6.3', '700', '#5B21B6');
+          if (ref.talla !== null && (w % 2 === 0 || w >= 33)) placeVal(112, String(ref.talla), '6.3', '700', '#166534');
+        }
+
+        // Flecha roja indicadora de "FUR" en ángulo 0° del disco interior
+        innerG.appendChild(makeSvgEl('line', { x1: 0, y1: -64, x2: 0, y2: -257, stroke: '#DC2626', 'stroke-width': '3.2' }));
+        innerG.appendChild(makeSvgEl('polygon', { points: '-9,-246 0,-262 9,-246', fill: '#DC2626' }));
+        innerG.appendChild(makeSvgEl('rect', { x: -20, y: -242, width: 40, height: 16, rx: 4, fill: '#DC2626' }));
+        const furTxt = makeSvgEl('text', { x: 0, y: -234, fill: '#FFFFFF', 'font-size': '8.5', 'font-weight': '800', 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+        furTxt.textContent = 'FUR';
+        innerG.appendChild(furTxt);
+
+        // Marcador Parto (40 semanas)
+        const pFpp = polarToXY(angleFPP, 238.5);
+        innerG.appendChild(makeSvgEl('circle', { cx: pFpp.x, cy: pFpp.y, r: 9.5, fill: '#0088E8', stroke: '#FFFFFF', 'stroke-width': '1.5' }));
+        const fppTxt = makeSvgEl('text', { x: pFpp.x, y: pFpp.y, fill: '#FFFFFF', 'font-size': '6.5', 'font-weight': '800', 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+        fppTxt.textContent = 'FPP';
+        innerG.appendChild(fppTxt);
+      }
+
+      function updateTodayNeedle() {
+        const needleG = document.getElementById('today-needle');
+        needleG.innerHTML = '';
+        const ang = day365ToAngle(dateToDay365(appState.todayDate));
+        const p1 = polarToXY(ang, 64);
+        const p2 = polarToXY(ang, 298);
+        needleG.appendChild(makeSvgEl('line', {
+          x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+          stroke: '#DC2626', 'stroke-width': '2.2', 'stroke-dasharray': '4 3'
+        }));
+        const tip = polarToXY(ang, 294);
+        needleG.appendChild(makeSvgEl('circle', {
+          cx: tip.x, cy: tip.y, r: 5, fill: '#DC2626', stroke: '#FFFFFF', 'stroke-width': '1.5'
+        }));
+      }
+
+      function initGestogram() {
+        renderGestogramWheels();
+
+        const svg = document.getElementById('gestogram-svg');
+        const innerWheel = document.getElementById('inner-wheel');
+        const outerWheel = document.getElementById('outer-wheel');
+
+        function getPointerAngleDeg(clientX, clientY) {
+          const rect = svg.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const deg = (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI + 90;
+          return ((deg % 360) + 360) % 360;
+        }
+
+        // Arrastre con Pointer Events (soporta mouse y touch unificados)
+        innerWheel.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          innerWheel.setPointerCapture(e.pointerId);
+          appState.isDraggingWheel = true;
+          innerWheel.classList.add('dragging');
+          appState.dragStartPtrAngle = getPointerAngleDeg(e.clientX, e.clientY);
+          appState.dragStartWheelAngle = appState.wheelAngleDeg;
+        });
+
+        innerWheel.addEventListener('pointermove', (e) => {
+          if (!appState.isDraggingWheel) return;
+          let delta = getPointerAngleDeg(e.clientX, e.clientY) - appState.dragStartPtrAngle;
+          if (delta > 180) delta -= 360;
+          if (delta < -180) delta += 360;
+
+          const newAngle = (appState.dragStartWheelAngle + delta + 360) % 360;
+          appState.wheelAngleDeg = newAngle;
+
+          const targetDoy = angleToDay365(newAngle);
+          const currentDoy = dateToDay365(appState.furDate);
+          let dayShift = targetDoy - currentDoy;
+          if (dayShift > 182) dayShift -= 365;
+          if (dayShift < -182) dayShift += 365;
+
+          if (dayShift !== 0) {
+            setCalcMode('fur');
+            appState.furDate = addDays(appState.furDate, dayShift);
+            updateAllViews('wheel', true);
+          } else {
+            innerWheel.setAttribute('transform', `rotate(${newAngle})`);
+            document.getElementById('wheel-angle-badge').textContent = `Ángulo FUR: ${newAngle.toFixed(1)}°`;
+          }
+        });
+
+        function stopWheelDrag() {
+          if (!appState.isDraggingWheel) return;
+          appState.isDraggingWheel = false;
+          innerWheel.classList.remove('dragging');
+          appState.wheelAngleDeg = day365ToAngle(dateToDay365(appState.furDate));
+          innerWheel.setAttribute('transform', `rotate(${appState.wheelAngleDeg})`);
+        }
+
+        innerWheel.addEventListener('pointerup', stopWheelDrag);
+        innerWheel.addEventListener('pointercancel', stopWheelDrag);
+
+        // Clic directo sobre el anillo calendario exterior fija la FUR
+        outerWheel.addEventListener('click', (e) => {
+          const ang = getPointerAngleDeg(e.clientX, e.clientY);
+          const doy = angleToDay365(ang);
+          const refYear = appState.todayDate.getFullYear();
+          let chosenFur = day365ToDate(doy, refYear);
+          if (chosenFur > appState.todayDate) {
+            chosenFur = day365ToDate(doy, refYear - 1);
+          }
+          setCalcMode('fur');
+          appState.furDate = chosenFur;
+          updateAllViews('calendar-click', true);
+          showToast(`FUR fijada en calendario: ${formatLongDate(chosenFur)}`);
+        });
+
+        // Controles de modo de cálculo
+        document.querySelectorAll('.calc-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setCalcMode(btn.dataset.mode);
+            updateAllViews('inputs', true);
+          });
+        });
+
+        ['global-today-date', 'input-fur-date', 'input-eco-date', 'input-eco-weeks', 'input-eco-days', 'input-fpp-date'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('change', () => updateAllViews('inputs', true));
+          }
+        });
+
+        document.querySelectorAll('.shift-fur-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setCalcMode('fur');
+            appState.furDate = addDays(appState.furDate, parseInt(btn.dataset.days, 10));
+            updateAllViews('shift', true);
+          });
+        });
+
+        document.getElementById('btn-set-today-ref').addEventListener('click', () => {
+          appState.todayDate = new Date(2026, 11, 9, 12, 0, 0, 0);
+          updateAllViews('today-reset', true);
+          showToast('Fecha de consulta restablecida a 9 Diciembre 2026');
+        });
+
+        document.getElementById('btn-reset-demo-dates').addEventListener('click', () => {
+          appState.todayDate = new Date(2026, 11, 9, 12, 0, 0, 0);
+          appState.furDate = new Date(2026, 3, 4, 12, 0, 0, 0);
+          setCalcMode('fur');
+          updateAllViews('demo-reset', true);
+          showToast('FUR 4 Abril 2026 cargada (35 + 4 Semanas)');
+        });
+      }
+
+      function setCalcMode(mode) {
+        appState.calcMode = mode;
+        document.querySelectorAll('.calc-mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === mode);
+        });
+        document.getElementById('calc-box-fur').classList.toggle('hidden', mode !== 'fur');
+        document.getElementById('calc-box-eco').classList.toggle('hidden', mode !== 'eco');
+        document.getElementById('calc-box-fpp').classList.toggle('hidden', mode !== 'fpp');
+      }
+
+      /* -----------------------------------------------------------------------
+         9. ACTUALIZACIÓN INTEGRAL DE VISTAS (updateAllViews)
+         ----------------------------------------------------------------------- */
+      function classifyGestation(weeks, days) {
+        const total = weeks * 7 + days;
+        if (total < 0) return { trim: 'Pre-concepción', status: 'Fecha de consulta previa a FUR' };
+        if (weeks < 14) return { trim: '1er Trimestre', status: 'Embarazo temprano (1–13+6 sem)' };
+        if (weeks < 28) return { trim: '2do Trimestre', status: 'Segundo trimestre (14–27+6 sem)' };
+        if (weeks < 34) return { trim: '3er Trimestre', status: 'Pretérmino moderado (28–33+6 sem)' };
+        if (weeks < 37) return { trim: '3er Trimestre', status: 'Pretérmino tardío (34+0 – 36+6 sem)' };
+        if (weeks < 39) return { trim: '3er Trimestre', status: 'Término precoz (37+0 – 38+6 sem)' };
+        if (weeks < 41) return { trim: '3er Trimestre', status: 'Término completo (39+0 – 40+6 sem)' };
+        if (weeks < 42) return { trim: '3er Trimestre', status: 'Término tardío (41+0 – 41+6 sem)' };
+        return { trim: '3er Trimestre', status: 'Embarazo Postérmino (≥ 42+0 sem)' };
+      }
+
+      function updateAllViews(source = 'init', syncBiometryFields = true) {
+        if (source === 'inputs') {
+          const todayParsed = parseISO(document.getElementById('global-today-date').value);
+          if (todayParsed) appState.todayDate = todayParsed;
+
+          if (appState.calcMode === 'fur') {
+            const furParsed = parseISO(document.getElementById('input-fur-date').value);
+            if (furParsed) appState.furDate = furParsed;
+          } else if (appState.calcMode === 'eco') {
+            const ecoD = parseISO(document.getElementById('input-eco-date').value);
+            const ecoW = parseInt(document.getElementById('input-eco-weeks').value, 10) || 0;
+            const ecoDays = parseInt(document.getElementById('input-eco-days').value, 10) || 0;
+            if (ecoD) {
+              appState.furDate = addDays(ecoD, -(ecoW * 7 + ecoDays));
+            }
+          } else if (appState.calcMode === 'fpp') {
+            const fppD = parseISO(document.getElementById('input-fpp-date').value);
+            if (fppD) appState.furDate = addDays(fppD, -280);
+          }
+        }
+
+        const fppDate = addDays(appState.furDate, 280);
+        const totalDays = diffDays(appState.todayDate, appState.furDate);
+        const weeks = Math.floor(totalDays / 7);
+        const days = ((totalDays % 7) + 7) % 7;
+        const remDays = 280 - totalDays;
+        const remWeeks = Math.floor(Math.abs(remDays) / 7);
+        const remRemDays = Math.abs(remDays) % 7;
+        const classif = classifyGestation(weeks, days);
+        const bio = getBiometryForEG(weeks, days);
+
+        // Sincronizar inputs de fecha
+        document.getElementById('global-today-date').value = formatISO(appState.todayDate);
+        document.getElementById('input-fur-date').value = formatISO(appState.furDate);
+        document.getElementById('input-fpp-date').value = formatISO(fppDate);
+
+        // Paciente activa en Topbar
+        const patients = loadPatients();
+        const activePat = patients.find(p => p.id === appState.activePatientId);
+        document.getElementById('topbar-patient-name').textContent = activePat ? `${activePat.fullName} (${activePat.hc})` : 'Consulta General';
+        document.getElementById('topbar-eg-line').textContent =
+          `Hoy: ${formatLongDate(appState.todayDate)} • FUR: ${formatLongDate(appState.furDate)} • FPP: ${formatLongDate(fppDate)}`;
+
+        // KPIs superiores
+        const egShortText = totalDays >= 0 ? `${weeks} + ${days} Semanas` : `Pre-FUR (${totalDays} d)`;
+        document.getElementById('kpi-eg').textContent = egShortText;
+        document.getElementById('kpi-eg-days').textContent = totalDays >= 0 ? `${totalDays} días transcurridos` : 'Fecha anterior a FUR';
+        document.getElementById('kpi-fpp').textContent = formatLongDate(fppDate);
+        document.getElementById('kpi-remaining').textContent = remDays >= 0
+          ? `Faltan ${remWeeks} sem, ${remRemDays} d (${remDays} d)`
+          : `Excedió FPP en ${remWeeks} sem, ${remRemDays} d`;
+        document.getElementById('kpi-trimester').textContent = classif.trim;
+        document.getElementById('kpi-term-status').textContent = classif.status;
+        document.getElementById('kpi-biometry').textContent = bio.peso ? `${bio.peso.toLocaleString('es-VE')} g • ${bio.talla} cm` : '-- g • -- cm';
+        document.getElementById('kpi-dbp-lf').textContent = `DBP: ${bio.dbp ?? '--'} mm • LF: ${bio.lf ?? '--'} mm`;
+
+        // Tarjeta resumen en Gestograma
+        document.getElementById('sum-fur').textContent = formatLongDate(appState.furDate);
+        document.getElementById('sum-fpp').textContent = formatLongDate(fppDate);
+        document.getElementById('sum-eg').textContent = egShortText;
+        document.getElementById('sum-trim').textContent = classif.trim;
+        document.getElementById('sum-days').textContent = `${totalDays} d / ${Math.max(0, remDays)} d`;
+
+        // Rueda SVG
+        if (source !== 'wheel') {
+          appState.wheelAngleDeg = day365ToAngle(dateToDay365(appState.furDate));
+        }
+        document.getElementById('inner-wheel').setAttribute('transform', `rotate(${appState.wheelAngleDeg})`);
+        document.getElementById('wheel-angle-badge').textContent = `Ángulo FUR: ${appState.wheelAngleDeg.toFixed(1)}°`;
+        document.getElementById('wheel-center-eg').textContent = totalDays >= 0 ? `${weeks} + ${days} sem` : 'Pre-FUR';
+        document.getElementById('wheel-center-fpp').textContent = `FPP: ${formatShortDate(fppDate)}`;
+        document.getElementById('wheel-center-bio').textContent = bio.peso ? `PFE: ${bio.peso} g` : 'PFE: --';
+        updateTodayNeedle();
+
+        // Ficha Detallada
+        const gestMonth = Math.max(1, Math.min(10, Math.ceil(Math.max(1, totalDays) / 28)));
+        document.getElementById('detail-title-eg').textContent = totalDays >= 0
+          ? `${weeks} Semanas, ${days} Días de Embarazo`
+          : `Pre-FUR (${Math.abs(totalDays)} días)`;
+        document.getElementById('det-hoy').textContent = formatLongDate(appState.todayDate);
+        document.getElementById('det-fur').textContent = formatLongDate(appState.furDate);
+        document.getElementById('det-mes').textContent = `${gestMonth}° Mes de Gestación`;
+        document.getElementById('det-fpp').textContent = formatLongDate(fppDate);
+        document.getElementById('det-rem').textContent = remDays >= 0
+          ? `Faltan ${remWeeks} semanas, ${remRemDays} días`
+          : `Post-FPP (+${remWeeks} sem, ${remRemDays} d)`;
+        document.getElementById('det-trim').textContent = classif.trim;
+
+        if (syncBiometryFields) {
+          document.getElementById('det-eg-eco').value = `${weeks} sem + ${days} d`;
+          document.getElementById('det-dbp').value = bio.dbp ?? '';
+          document.getElementById('det-lf').value = bio.lf ?? '';
+          document.getElementById('det-peso').value = bio.peso ?? '';
+          document.getElementById('det-talla').value = bio.talla ?? '';
+          document.getElementById('det-ca-p50').value = bio.ca50 ?? '';
+          document.getElementById('det-ca-p5').value = bio.ca5 ?? '';
+          document.getElementById('det-ca-p95').value = bio.ca95 ?? '';
+          document.getElementById('det-gain-p25').value = bio.gain25;
+          document.getElementById('det-gain-p90').value = bio.gain90;
+          document.getElementById('det-au-p10').value = bio.au10 ?? '';
+          document.getElementById('det-au-p90').value = bio.au90 ?? '';
+          document.getElementById('det-contractions').value = bio.contr;
+        }
+
+        renderWeeksTable(weeks);
+        renderPatientsList();
+      }
+
+      /* -----------------------------------------------------------------------
+         10. TABLA SEMANAL 1 A 42
+         ----------------------------------------------------------------------- */
+      function renderWeeksTable(currentWeek) {
+        const tbody = document.getElementById('weeks-table-body');
+        if (!tbody) return;
+        const filterVal = document.getElementById('weeks-trimester-filter').value;
+        tbody.innerHTML = '';
+
+        for (let w = 1; w <= 42; w++) {
+          const trimNum = w <= 13 ? '1' : (w <= 27 ? '2' : '3');
+          if (filterVal !== 'ALL' && filterVal !== trimNum) continue;
+
+          const row = WEEKLY_REFERENCE[w];
+          const wDate = addDays(appState.furDate, w * 7);
+          const isCurrent = (w === currentWeek);
+
+          const tr = document.createElement('tr');
+          if (isCurrent) tr.className = 'current-week-row';
+
+          tr.innerHTML = `
+            <td>${w} sem ${isCurrent ? '<span class="tag tag-blue" style="margin-left:4px;">ACTUAL</span>' : ''}</td>
+            <td>${trimNum}° Trim</td>
+            <td>${formatShortDate(wDate)}</td>
+            <td>${row.dbp !== null ? row.dbp + ' mm' : '—'}</td>
+            <td>${row.lf !== null ? row.lf + ' mm' : '—'}</td>
+            <td>${row.ca5 !== null ? `${row.ca5}–${row.ca95} mm` : '—'}</td>
+            <td>${row.peso !== null ? row.peso.toLocaleString('es-VE') + ' g' : '—'}</td>
+            <td>${row.talla !== null ? row.talla + ' cm' : '—'}</td>
+            <td>${row.au10 !== null ? `${row.au10}–${row.au90} cm` : 'Intrapélvica'}</td>
+            <td style="white-space:normal;min-width:220px;">${row.hito}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         11. GESTIÓN DE PACIENTES (RENDERIZADO Y EVENTOS)
+         ----------------------------------------------------------------------- */
+      function renderPatientsList() {
+        const container = document.getElementById('patient-list-container');
+        if (!container) return;
+
+        const all = loadPatients();
+        document.getElementById('nav-patient-count').textContent = String(all.length);
+        document.getElementById('patients-total-badge').textContent = `${all.length} pacientes`;
+
+        const query = (document.getElementById('patient-search').value || '').toLowerCase().trim();
+        const filter = document.getElementById('patient-filter').value;
+
+        const filtered = all.filter(p => {
+          const furD = parseISO(p.furISO) || appState.furDate;
+          const egWeeks = Math.floor(diffDays(appState.todayDate, furD) / 7);
+          const trim = egWeeks < 14 ? 'T1' : (egWeeks < 28 ? 'T2' : 'T3');
+
+          if (filter === 'T1' && trim !== 'T1') return false;
+          if (filter === 'T2' && trim !== 'T2') return false;
+          if (filter === 'T3' && trim !== 'T3') return false;
+          if (filter === 'ARO' && !p.risk.includes('ARO')) return false;
+          if (filter === 'BAJO' && p.risk.includes('ARO')) return false;
+
+          if (!query) return true;
+          return p.fullName.toLowerCase().includes(query) || p.hc.toLowerCase().includes(query);
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div style="padding:22px;text-align:center;color:var(--huc-muted);font-size:13px;border:1px dashed var(--huc-border);border-radius:10px;">No se encontraron pacientes con ese criterio.</div>`;
+          return;
+        }
+
+        container.innerHTML = '';
+        filtered.forEach(p => {
+          const furD = parseISO(p.furISO) || appState.furDate;
+          const fppD = addDays(furD, 280);
+          const totD = diffDays(appState.todayDate, furD);
+          const w = Math.floor(totD / 7);
+          const d = ((totD % 7) + 7) % 7;
+          const egLabel = totD >= 0 ? `${w} sem + ${d} d` : `Pre-FUR (${totD} d)`;
+          const isSelected = (p.id === appState.activePatientId);
+          const isARO = p.risk.includes('ARO');
+
+          const card = document.createElement('div');
+          card.className = `patient-item ${isSelected ? 'selected' : ''}`;
+          card.innerHTML = `
+            <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <strong style="font-size:14px;color:var(--huc-navy);">${p.fullName}</strong>
+                <span class="tag tag-blue">${egLabel}</span>
+                <span class="tag ${isARO ? 'tag-red' : 'tag-green'}">${p.risk}</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--huc-muted);">
+                <strong>${p.hc}</strong> • ${p.age} años • <strong>${p.parity}</strong> • Datación: ${p.datingMethod}
+              </div>
+              <div style="font-size:11.5px;color:var(--huc-text);">
+                FUR: <strong>${formatShortDate(furD)}</strong> • FPP: <strong style="color:var(--huc-accent);">${formatShortDate(fppD)}</strong>
+              </div>
+              ${p.notes ? `<div style="font-size:11.5px;color:#475569;background:#F8FAFC;padding:6px 8px;border-radius:6px;border:1px solid #E2E8F0;">${p.notes}</div>` : ''}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm load-pat-btn" data-id="${p.id}">Cargar en Gestograma</button>
+              <button type="button" class="btn btn-danger btn-sm del-pat-btn" data-id="${p.id}">Eliminar</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll('.load-pat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = loadPatients().find(x => x.id === btn.dataset.id);
+            if (!target) return;
+            appState.activePatientId = target.id;
+            appState.furDate = parseISO(target.furISO) || appState.furDate;
+            setCalcMode('fur');
+            updateAllViews('patient-load', true);
+            switchTab('tab-gestogram');
+            showToast(`Paciente cargada: ${target.fullName}`);
+          });
+        });
+
+        container.querySelectorAll('.del-pat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const remaining = loadPatients().filter(x => x.id !== btn.dataset.id);
+            savePatients(remaining);
+            if (appState.activePatientId === btn.dataset.id) {
+              appState.activePatientId = remaining.length ? remaining[0].id : null;
+            }
+            updateAllViews('patient-del', false);
+            showToast('Paciente eliminada del registro');
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         12. VISUALIZADOR DICOM (ECO TV Y ECO ABDOMINAL)
+         ----------------------------------------------------------------------- */
+      function parseBasicDicomFile(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        if (bytes.length < 132) return null;
+        const magic = String.fromCharCode(bytes[128], bytes[129], bytes[130], bytes[131]);
+        if (magic !== 'DICM') return null;
+
+        const view = new DataView(arrayBuffer);
+        let offset = 132;
+        let rows = 0;
+        let cols = 0;
+        let bits = 8;
+        let patientName = 'Paciente HUC';
+        let studyDate = '20261209';
+        let modality = 'US';
+        let pixelOffset = null;
+
+        const readAscii = (start, len) => {
+          let out = '';
+          for (let i = 0; i < len && start + i < bytes.length; i++) {
+            const ch = bytes[start + i];
+            if (ch >= 32 && ch <= 126) out += String.fromCharCode(ch);
+          }
+          return out.trim();
+        };
+
+        while (offset + 8 <= bytes.length) {
+          const group = view.getUint16(offset, true);
+          const elem = view.getUint16(offset + 2, true);
+          offset += 4;
+          const vr = String.fromCharCode(bytes[offset], bytes[offset + 1]);
+          let len = 0;
+
+          if (['AE', 'AS', 'CS', 'DA', 'DS', 'DT', 'IS', 'LO', 'LT', 'PN', 'SH', 'ST', 'TM', 'UI', 'UT'].includes(vr)) {
+            len = view.getUint16(offset + 2, true);
+            offset += 4;
+          } else if (['OB', 'OW', 'OF', 'SQ', 'UN'].includes(vr)) {
+            len = view.getUint32(offset + 4, true);
+            offset += 8;
+          } else {
+            len = view.getUint32(offset - 2, true);
+            offset += 2;
+          }
+
+          if (len === 0xFFFFFFFF || offset + len > bytes.length) break;
+
+          if (group === 0x0010 && elem === 0x0010) patientName = readAscii(offset, len) || patientName;
+          if (group === 0x0008 && elem === 0x0020) studyDate = readAscii(offset, len) || studyDate;
+          if (group === 0x0008 && elem === 0x0060) modality = readAscii(offset, len) || modality;
+          if (group === 0x0028 && elem === 0x0010) rows = view.getUint16(offset, true);
+          if (group === 0x0028 && elem === 0x0011) cols = view.getUint16(offset, true);
+          if (group === 0x0028 && elem === 0x0100) bits = view.getUint16(offset, true);
+
+          if (group === 0x7FE0 && elem === 0x0010) {
+            pixelOffset = offset;
+            break;
+          }
+          offset += len;
+        }
+
+        if (!rows || !cols || pixelOffset === null) return null;
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = cols;
+        offCanvas.height = rows;
+        const octx = offCanvas.getContext('2d');
+        const imgData = octx.createImageData(cols, rows);
+        const total = rows * cols;
+
+        for (let i = 0; i < total; i++) {
+          let gray = 0;
+          if (bits === 16 && pixelOffset + i * 2 + 1 < bytes.length) {
+            gray = view.getUint16(pixelOffset + i * 2, true) >> 4;
+          } else if (pixelOffset + i < bytes.length) {
+            gray = bytes[pixelOffset + i];
+          }
+          gray = Math.max(0, Math.min(255, gray));
+          imgData.data[i * 4] = gray;
+          imgData.data[i * 4 + 1] = gray;
+          imgData.data[i * 4 + 2] = gray;
+          imgData.data[i * 4 + 3] = 255;
+        }
+        octx.putImageData(imgData, 0, 0);
+
+        return { canvas: offCanvas, patientName, studyDate, modality, cols, rows };
+      }
+
+      function generateSyntheticUltrasound(modality) {
+        const w = 520;
+        const h = 390;
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const ctx = off.getContext('2d');
+
+        ctx.fillStyle = '#030811';
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = 42;
+        const radius = 320;
+        const aStart = modality === 'tv' ? Math.PI * 0.16 : Math.PI * 0.12;
+        const aEnd = modality === 'tv' ? Math.PI * 0.84 : Math.PI * 0.88;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, aStart, aEnd);
+        ctx.closePath();
+        ctx.clip();
+
+        const bgGrad = ctx.createRadialGradient(cx, cy, 15, cx, cy, radius);
+        bgGrad.addColorStop(0, '#1E293B');
+        bgGrad.addColorStop(0.5, '#475569');
+        bgGrad.addColorStop(1, '#0F172A');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Textura acústica determinista
+        for (let i = 0; i < 2400; i++) {
+          const t1 = ((i * 73) % 1000) / 1000;
+          const t2 = ((i * 197) % 1000) / 1000;
+          const ang = aStart + t1 * (aEnd - aStart);
+          const rad = 20 + t2 * (radius - 24);
+          const px = cx + Math.cos(ang) * rad;
+          const py = cy + Math.sin(ang) * rad;
+          const shade = 75 + ((i * 31) % 130);
+          ctx.fillStyle = `rgba(${shade},${shade},${shade},0.28)`;
+          ctx.fillRect(px, py, 2, 2);
+        }
+
+        if (modality === 'tv') {
+          // Corte sagital uterino / cérvix + saco gestacional anecoico
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.ellipse(cx - 10, cy + 175, 110, 58, -0.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Canal endocervical ecogénico
+          ctx.strokeStyle = '#F8FAFC';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(cx - 95, cy + 190);
+          ctx.quadraticCurveTo(cx - 25, cy + 178, cx + 45, cy + 172);
+          ctx.stroke();
+
+          // Saco gestacional y polo embrionario
+          ctx.fillStyle = '#020617';
+          ctx.beginPath();
+          ctx.ellipse(cx + 38, cy + 148, 30, 22, 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.ellipse(cx + 34, cy + 150, 10, 5, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Corte cefálico / abdominal fetal obstétrico
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + 195, 92, 72, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#F1F5F9';
+          ctx.lineWidth = 4.5;
+          ctx.stroke();
+
+          // Línea media falx / ecoestructural
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx - 78, cy + 201);
+          ctx.lineTo(cx + 78, cy + 189);
+          ctx.stroke();
+
+          // Cámara gástrica / tálamos hipoecoicos
+          ctx.fillStyle = '#090D16';
+          ctx.beginPath();
+          ctx.ellipse(cx - 18, cy + 184, 16, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+        return off;
+      }
+
+      function renderDicomCanvas() {
+        const canvas = document.getElementById('dicom-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = canvas.clientWidth || 520;
+        const h = canvas.height = canvas.clientHeight || 390;
+
+        ctx.save();
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.translate(w / 2, h / 2);
+        ctx.scale(appState.dicomZoom, appState.dicomZoom);
+        ctx.translate(-w / 2, -h / 2);
+
+        const bVal = Number(appState.dicomBrightness);
+        const cVal = Number(appState.dicomContrast);
+        const invVal = appState.dicomInvert ? 100 : 0;
+        ctx.filter = `brightness(${100 + bVal}%) contrast(${cVal}%) invert(${invVal}%)`;
+
+        const src = appState.dicomImage || generateSyntheticUltrasound(appState.dicomModality);
+        const scale = Math.min(w / src.width, h / src.height);
+        const dw = src.width * scale;
+        const dh = src.height * scale;
+        ctx.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        ctx.restore();
+
+        // Dibujar Caliper (Punto A -> Punto B)
+        if (appState.caliperA) {
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath();
+          ctx.arc(appState.caliperA.x, appState.caliperA.y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (appState.caliperB) {
+            ctx.strokeStyle = '#38BDF8';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(appState.caliperA.x, appState.caliperA.y);
+            ctx.lineTo(appState.caliperB.x, appState.caliperB.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#0088E8';
+            ctx.beginPath();
+            ctx.arc(appState.caliperB.x, appState.caliperB.y, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            const px = Math.hypot(appState.caliperB.x - appState.caliperA.x, appState.caliperB.y - appState.caliperA.y);
+            const mm = (px * 0.25 / appState.dicomZoom).toFixed(1);
+            document.getElementById('dicom-caliper-label').textContent = `Caliper: ${mm} mm (${px.toFixed(0)} px)`;
+          } else {
+            document.getElementById('dicom-caliper-label').textContent = 'Caliper: Punto A marcado. Haz clic en Punto B...';
+          }
+        }
+      }
+
+      function calculateHadlockWeight() {
+        const dbp = parseFloat(document.getElementById('abd-dbp').value) || 0;
+        const cc = parseFloat(document.getElementById('abd-cc').value) || 0;
+        const ca = parseFloat(document.getElementById('abd-ca').value) || 0;
+        const lf = parseFloat(document.getElementById('abd-lf').value) || 0;
+        if (!dbp || !cc || !ca || !lf) return;
+
+        // Fórmula Hadlock IV (DBP, CC, CA, LF en cm)
+        const bpd = dbp / 10;
+        const hc = cc / 10;
+        const ac = ca / 10;
+        const fl = lf / 10;
+        const log10Efw = 1.3596 - 0.00386 * ac * fl + 0.0064 * hc + 0.00061 * bpd * ac + 0.0424 * ac + 0.174 * fl;
+        const efw = Math.round(Math.pow(10, log10Efw));
+        if (efw > 50 && efw < 6500) {
+          document.getElementById('abd-hadlock').value = String(efw);
+        }
+      }
+
+      function initDicomViewer() {
+        const canvas = document.getElementById('dicom-canvas');
+        const btnTv = document.getElementById('btn-dicom-tv');
+        const btnAbd = document.getElementById('btn-dicom-abd');
+        const formTv = document.getElementById('dicom-form-tv');
+        const formAbd = document.getElementById('dicom-form-abd');
+
+        function setModality(mod) {
+          appState.dicomModality = mod;
+          appState.dicomImage = null;
+          appState.caliperA = null;
+          appState.caliperB = null;
+          document.getElementById('dicom-caliper-label').textContent = 'Caliper: Haz clic en Punto A y luego en Punto B para medir (mm)';
+
+          if (mod === 'tv') {
+            btnTv.className = 'btn btn-primary btn-sm';
+            btnAbd.className = 'btn btn-sm';
+            btnAbd.style.background = 'rgba(255,255,255,0.16)';
+            btnAbd.style.color = '#fff';
+            formTv.classList.remove('hidden');
+            formAbd.classList.add('hidden');
+            document.getElementById('dicom-hud-study').textContent = 'ESTUDIO: ECO TV SAGITAL / CERVICOMETRÍA';
+            document.getElementById('dicom-hud-meta').textContent = `MOD: US-TV • ${formatISO(appState.todayDate)} • HUC`;
+          } else {
+            btnAbd.className = 'btn btn-primary btn-sm';
+            btnTv.className = 'btn btn-sm';
+            btnTv.style.background = 'rgba(255,255,255,0.16)';
+            btnTv.style.color = '#fff';
+            formAbd.classList.remove('hidden');
+            formTv.classList.add('hidden');
+            document.getElementById('dicom-hud-study').textContent = 'ESTUDIO: ECO ABDOMINAL OBSTÉTRICA (BIOMETRÍA)';
+            document.getElementById('dicom-hud-meta').textContent = `MOD: US-ABD • ${formatISO(appState.todayDate)} • HUC`;
+          }
+          renderDicomCanvas();
+        }
+
+        btnTv.addEventListener('click', () => setModality('tv'));
+        btnAbd.addEventListener('click', () => setModality('abd'));
+
+        // Alerta de longitud cervical < 25 mm en Eco TV
+        document.getElementById('tv-cervix').addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          const alertBox = document.getElementById('tv-cervix-alert');
+          if (!isNaN(val) && val < 25) {
+            alertBox.className = 'alert-banner alert-warn';
+            alertBox.textContent = `ALERTA CERVICOMETRÍA (${val} mm < 25 mm): Riesgo aumentado de parto pretérmino. Evaluar progesterona vaginal / cerclaje.`;
+          } else {
+            alertBox.className = 'alert-banner alert-ok';
+            alertBox.textContent = `Longitud cervical conservada (${isNaN(val) ? '--' : val} mm ≥ 25 mm). Bajo riesgo de parto pretérmino espontáneo.`;
+          }
+        });
+
+        // Recálculo Hadlock en Eco Abdominal
+        ['abd-dbp', 'abd-cc', 'abd-ca', 'abd-lf'].forEach(id => {
+          document.getElementById(id).addEventListener('input', calculateHadlockWeight);
+        });
+
+        // Caliper de 2 puntos (clic A -> clic B)
+        canvas.addEventListener('click', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const pt = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+          if (!appState.caliperA || (appState.caliperA && appState.caliperB)) {
+            appState.caliperA = pt;
+            appState.caliperB = null;
+          } else {
+            appState.caliperB = pt;
+          }
+          renderDicomCanvas();
+        });
+
+        document.getElementById('dicom-brightness').addEventListener('input', (e) => {
+          appState.dicomBrightness = e.target.value;
+          document.getElementById('val-brightness').textContent = e.target.value;
+          renderDicomCanvas();
+        });
+
+        document.getElementById('dicom-contrast').addEventListener('input', (e) => {
+          appState.dicomContrast = e.target.value;
+          document.getElementById('val-contrast').textContent = e.target.value;
+          renderDicomCanvas();
+        });
+
+        document.getElementById('dicom-zoom').addEventListener('input', (e) => {
+          appState.dicomZoom = parseFloat(e.target.value);
+          document.getElementById('val-zoom').textContent = appState.dicomZoom.toFixed(1);
+          renderDicomCanvas();
+        });
+
+        document.getElementById('btn-dicom-invert').addEventListener('click', () => {
+          appState.dicomInvert = !appState.dicomInvert;
+          renderDicomCanvas();
+        });
+
+        document.getElementById('btn-dicom-clear-caliper').addEventListener('click', () => {
+          appState.caliperA = null;
+          appState.caliperB = null;
+          document.getElementById('dicom-caliper-label').textContent = 'Caliper: Haz clic en Punto A y luego en Punto B para medir (mm)';
+          renderDicomCanvas();
+        });
+
+        document.getElementById('btn-dicom-reset').addEventListener('click', () => {
+          appState.dicomBrightness = 0;
+          appState.dicomContrast = 100;
+          appState.dicomZoom = 1.0;
+          appState.dicomInvert = false;
+          appState.caliperA = null;
+          appState.caliperB = null;
+          document.getElementById('dicom-brightness').value = 0;
+          document.getElementById('dicom-contrast').value = 100;
+          document.getElementById('dicom-zoom').value = 1.0;
+          document.getElementById('val-brightness').textContent = '0';
+          document.getElementById('val-contrast').textContent = '100';
+          document.getElementById('val-zoom').textContent = '1.0';
+          document.getElementById('dicom-caliper-label').textContent = 'Caliper: Haz clic en Punto A y luego en Punto B para medir (mm)';
+          setModality(appState.dicomModality);
+        });
+
+        // Carga de archivos .DCM o imágenes estándar
+        document.getElementById('dicom-upload').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const buf = await file.arrayBuffer();
+          const dicomParsed = parseBasicDicomFile(buf);
+
+          if (dicomParsed) {
+            appState.dicomImage = dicomParsed.canvas;
+            appState.caliperA = null;
+            appState.caliperB = null;
+            document.getElementById('dicom-hud-study').textContent = `DICOM: ${dicomParsed.patientName}`;
+            document.getElementById('dicom-hud-meta').textContent = `MOD: ${dicomParsed.modality} • FECHA: ${dicomParsed.studyDate} • ${dicomParsed.cols}x${dicomParsed.rows}`;
+            renderDicomCanvas();
+            showToast(`DICOM cargado: ${file.name}`);
+          } else {
+            const img = new Image();
+            img.onload = () => {
+              const c = document.createElement('canvas');
+              c.width = img.width;
+              c.height = img.height;
+              c.getContext('2d').drawImage(img, 0, 0);
+              appState.dicomImage = c;
+              appState.caliperA = null;
+              appState.caliperB = null;
+              document.getElementById('dicom-hud-study').textContent = `ESTUDIO ECOGRÁFICO: ${file.name}`;
+              document.getElementById('dicom-hud-meta').textContent = `${img.width}x${img.height} • VISOR HUC`;
+              renderDicomCanvas();
+              showToast(`Imagen ecográfica cargada: ${file.name}`);
+            };
+            img.src = URL.createObjectURL(file);
+          }
+        });
+
+        // Adjuntar reporte ecográfico a la paciente activa
+        document.getElementById('btn-attach-dicom').addEventListener('click', () => {
+          const list = loadPatients();
+          const pat = list.find(p => p.id === appState.activePatientId);
+          if (!pat) {
+            showToast('Selecciona primero una paciente en Control de Pacientes');
+            return;
+          }
+          const report = appState.dicomModality === 'tv'
+            ? `[Eco TV ${formatShortDate(appState.todayDate)}] Cervix ${document.getElementById('tv-cervix').value}mm (${document.getElementById('tv-funneling').value}), SG ${document.getElementById('tv-gs').value}mm, LCC ${document.getElementById('tv-lcc').value}mm, FCF ${document.getElementById('tv-fcf').value}lpm.`
+            : `[Eco Abd ${formatShortDate(appState.todayDate)}] DBP ${document.getElementById('abd-dbp').value}mm, CC ${document.getElementById('abd-cc').value}mm, CA ${document.getElementById('abd-ca').value}mm, LF ${document.getElementById('abd-lf').value}mm, Hadlock ${document.getElementById('abd-hadlock').value}g, ${document.getElementById('abd-ila').value}, ${document.getElementById('abd-pres').value}.`;
+
+          const updated = list.map(item => item.id === pat.id ? {
+            ...item,
+            notes: `${item.notes ? item.notes + ' | ' : ''}${report}`
+          } : item);
+          savePatients(updated);
+          renderPatientsList();
+          showToast(`Reporte adjuntado a ${pat.fullName}`);
+        });
+
+        setModality('tv');
+      }
+
+      /* -----------------------------------------------------------------------
+         13. NAVEGACIÓN POR PESTAÑAS Y UTILIDADES DE HISTORIA CLÍNICA
+         ----------------------------------------------------------------------- */
+      function switchTab(tabId) {
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        document.querySelectorAll('.tab-view').forEach(sec => {
+          sec.classList.toggle('active', sec.id === tabId);
+        });
+        if (tabId === 'tab-dicom') {
+          renderDicomCanvas();
+        }
+      }
+
+      function copyClinicalSummary() {
+        const fppDate = addDays(appState.furDate, 280);
+        const totalDays = diffDays(appState.todayDate, appState.furDate);
+        const weeks = Math.floor(totalDays / 7);
+        const days = ((totalDays % 7) + 7) % 7;
+        const activePat = loadPatients().find(p => p.id === appState.activePatientId);
+
+        const summary = [
+          'HOSPITAL UNIVERSITARIO DE CARACAS — SERVICIO DE GINECOBSTETRICIA',
+          activePat ? `Paciente: ${activePat.fullName} | ${activePat.hc} | ${activePat.parity}` : 'Paciente: Consulta Obstétrica',
+          `Fecha Consulta: ${formatLongDate(appState.todayDate)} | FUR: ${formatLongDate(appState.furDate)}`,
+          `Edad Gestacional: ${totalDays >= 0 ? `${weeks} semanas + ${days} días` : 'Pre-FUR'} | FPP: ${formatLongDate(fppDate)}`,
+          `Biometría Ref: DBP ${document.getElementById('det-dbp').value} mm, LF ${document.getElementById('det-lf').value} mm, CA P50 ${document.getElementById('det-ca-p50').value} mm, Peso Est. ${document.getElementById('det-peso').value} g`
+        ].join('\n');
+
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Resumen obstétrico copiado al portapapeles');
+        } catch (err) {
+          showToast('No se pudo copiar el texto');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* -----------------------------------------------------------------------
+         14. PUNTO DE ENTRADA PRINCIPAL (DOMContentLoaded)
+         ----------------------------------------------------------------------- */
+      window.addEventListener('DOMContentLoaded', () => {
+        initAuth();
+        initGestogram();
+        initDicomViewer();
+
+        // Navegación lateral
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Copiar resumen clínico
+        document.getElementById('btn-copy-summary').addEventListener('click', copyClinicalSummary);
+        document.getElementById('btn-copy-summary-card').addEventListener('click', copyClinicalSummary);
+
+        // Ficha Detallada: restaurar o guardar en historia de paciente
+        document.getElementById('btn-recalc-biometry').addEventListener('click', () => {
+          updateAllViews('recalc-bio', true);
+          showToast('Parámetros restaurados según edad gestacional');
+        });
+
+        document.getElementById('btn-save-details-to-patient').addEventListener('click', () => {
+          const list = loadPatients();
+          const pat = list.find(p => p.id === appState.activePatientId);
+          if (!pat) {
+            showToast('Selecciona una paciente en Control de Pacientes');
+            return;
+          }
+          const bioNote = `[Control ${formatShortDate(appState.todayDate)}] EG ${document.getElementById('det-eg-eco').value}, DBP ${document.getElementById('det-dbp').value}mm, LF ${document.getElementById('det-lf').value}mm, PFE ${document.getElementById('det-peso').value}g.`;
+          const updated = list.map(item => item.id === pat.id ? {
+            ...item,
+            furISO: formatISO(appState.furDate),
+            notes: `${item.notes ? item.notes + ' | ' : ''}${bioNote}`
+          } : item);
+          savePatients(updated);
+          renderPatientsList();
+          showToast(`Parámetros guardados en ${pat.fullName}`);
+        });
+
+        // Filtro de tabla semanal
+        document.getElementById('weeks-trimester-filter').addEventListener('change', () => {
+          const weeks = Math.floor(diffDays(appState.todayDate, appState.furDate) / 7);
+          renderWeeksTable(weeks);
+        });
+
+        // Formulario y buscador de Control de Pacientes
+        document.getElementById('patient-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fullName = document.getElementById('pat-fullname').value.trim();
+          const hc = document.getElementById('pat-hc').value.trim();
+          const age = parseInt(document.getElementById('pat-age').value, 10) || 25;
+          const parity = document.getElementById('pat-parity').value.trim();
+          const furISO = document.getElementById('pat-fur').value;
+          const datingMethod = document.getElementById('pat-dating').value;
+          const risk = document.getElementById('pat-risk').value;
+          const notes = document.getElementById('pat-notes').value.trim();
+
+          if (!fullName || !hc || !furISO) return;
+
+          const newPat = {
+            id: `pat-huc-${Date.now()}`,
+            fullName,
+            hc,
+            age,
+            parity,
+            furISO,
+            datingMethod,
+            risk,
+            notes
+          };
+
+          const current = loadPatients();
+          current.unshift(newPat);
+          savePatients(current);
+
+          appState.activePatientId = newPat.id;
+          appState.furDate = parseISO(furISO) || appState.furDate;
+          document.getElementById('patient-form').reset();
+          document.getElementById('pat-fur').value = furISO;
+          updateAllViews('patient-added', true);
+          showToast(`Paciente registrada: ${fullName}`);
+        });
+
+        document.getElementById('patient-search').addEventListener('input', renderPatientsList);
+        document.getElementById('patient-filter').addEventListener('change', renderPatientsList);
+        window.addEventListener('resize', renderDicomCanvas);
+
+        // Renderizado inicial completo
+        updateAllViews('init', true);
+      });
+    })();
+  </script>
+</body>
+</html>
