@@ -1234,7 +1234,7 @@
                 <span class="legend-item"><span class="legend-dot" style="background:#BBF7D0;border:1px solid #059669;"></span>Talla (cm)</span>
               </div>
               <div style="font-size:11px;color:var(--huc-muted);margin-top:6px;text-align:center;">
-                Arrastra el disco interior o haz clic sobre cualquier día del anillo calendario exterior para ajustar la FUR.
+                Arrastra el disco interior o haz clic sobre cualquier día del anillo calendario exterior para ajustar la FUR. Al llegar a 40 semanas se reinicia el contador.
               </div>
             </div>
           </div>
@@ -1718,6 +1718,8 @@
       const MONTHS_FULL = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
       const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
       const MS_DAY = 86400000;
+      const CYCLE_WEEKS = 40;
+      const CYCLE_DAYS = CYCLE_WEEKS * 7; // 280 días (40 semanas)
 
       // Curvas biométricas semanales (1 a 42)
       const WEEKLY_REFERENCE = [
@@ -1779,6 +1781,7 @@
         isDraggingWheel: false,
         dragStartPtrAngle: 0,
         dragStartWheelAngle: 0,
+        cycleResetCount: 0,
         activePatientId: 'pat-huc-1',
         dicomModality: 'tv',
         dicomImage: null,
@@ -2228,8 +2231,8 @@
         // 2. DISCO INTERIOR GIRATORIO (SEMANAS 1–42 Y BIOMETRÍA)
         innerG.appendChild(makeSvgEl('circle', { cx: 0, cy: 0, r: 256, fill: '#FFFFFF', stroke: '#0088E8', 'stroke-width': '2.5' }));
 
-        // Sector sombreado rosado/coral de gestación hasta el Parto (280 días)
-        const angleFPP = (280 / 365) * 360;
+        // Sector sombreado rosado/coral de gestación hasta el Parto (280 días / 40s)
+        const angleFPP = (CYCLE_DAYS / 365) * 360;
         innerG.appendChild(makeSvgEl('path', {
           d: createSectorPath(64, 255, 0, angleFPP),
           fill: '#FDA4AF',
@@ -2305,11 +2308,11 @@
         furTxt.textContent = 'FUR';
         innerG.appendChild(furTxt);
 
-        // Marcador Parto (40 semanas)
+        // Marcador Parto (40 semanas / 40s)
         const pFpp = polarToXY(angleFPP, 238.5);
         innerG.appendChild(makeSvgEl('circle', { cx: pFpp.x, cy: pFpp.y, r: 9.5, fill: '#0088E8', stroke: '#FFFFFF', 'stroke-width': '1.5' }));
         const fppTxt = makeSvgEl('text', { x: pFpp.x, y: pFpp.y, fill: '#FFFFFF', 'font-size': '6.5', 'font-weight': '800', 'text-anchor': 'middle', 'dominant-baseline': 'central' });
-        fppTxt.textContent = 'FPP';
+        fppTxt.textContent = '40s';
         innerG.appendChild(fppTxt);
       }
 
@@ -2327,6 +2330,26 @@
         needleG.appendChild(makeSvgEl('circle', {
           cx: tip.x, cy: tip.y, r: 5, fill: '#DC2626', stroke: '#FFFFFF', 'stroke-width': '1.5'
         }));
+      }
+
+      /**
+       * Verifica si la edad gestacional alcanzó o completó el ciclo de 40 semanas (280 días)
+       * y reinicia el contador gestacional ajustando la FUR al inicio del ciclo actual.
+       */
+      function resetCounterAt40WeeksIfReached(notify = true) {
+        const rawDays = diffDays(appState.todayDate, appState.furDate);
+        if (rawDays >= CYCLE_DAYS) {
+          const completedCycles = Math.floor(rawDays / CYCLE_DAYS);
+          const remainderDays = ((rawDays % CYCLE_DAYS) + CYCLE_DAYS) % CYCLE_DAYS;
+          // Si cae exactamente en 280 días (40+0), queda en 0 días (0 + 0 Semanas)
+          appState.furDate = addDays(appState.todayDate, -remainderDays);
+          appState.cycleResetCount += completedCycles;
+          if (notify) {
+            showToast('¡40 semanas alcanzadas! Contador gestacional reiniciado a 0 + 0 Semanas.');
+          }
+          return true;
+        }
+        return false;
       }
 
       function initGestogram() {
@@ -2401,8 +2424,11 @@
           }
           setCalcMode('fur');
           appState.furDate = chosenFur;
+          const didReset = resetCounterAt40WeeksIfReached(true);
           updateAllViews('calendar-click', true);
-          showToast(`FUR fijada en calendario: ${formatLongDate(chosenFur)}`);
+          if (!didReset) {
+            showToast(`FUR fijada en calendario: ${formatLongDate(chosenFur)}`);
+          }
         });
 
         // Controles de modo de cálculo
@@ -2459,6 +2485,7 @@
       function classifyGestation(weeks, days) {
         const total = weeks * 7 + days;
         if (total < 0) return { trim: 'Pre-concepción', status: 'Fecha de consulta previa a FUR' };
+        if (weeks === 0 && days === 0) return { trim: 'Inicio Ciclo (0s)', status: 'Contador reiniciado en 40s (0 + 0 sem)' };
         if (weeks < 14) return { trim: '1er Trimestre', status: 'Embarazo temprano (1–13+6 sem)' };
         if (weeks < 28) return { trim: '2do Trimestre', status: 'Segundo trimestre (14–27+6 sem)' };
         if (weeks < 34) return { trim: '3er Trimestre', status: 'Pretérmino moderado (28–33+6 sem)' };
@@ -2486,15 +2513,18 @@
             }
           } else if (appState.calcMode === 'fpp') {
             const fppD = parseISO(document.getElementById('input-fpp-date').value);
-            if (fppD) appState.furDate = addDays(fppD, -280);
+            if (fppD) appState.furDate = addDays(fppD, -CYCLE_DAYS);
           }
         }
 
-        const fppDate = addDays(appState.furDate, 280);
+        // Reiniciar contador al alcanzar o completar 40 semanas (280 días)
+        resetCounterAt40WeeksIfReached(source !== 'init');
+
+        const fppDate = addDays(appState.furDate, CYCLE_DAYS);
         const totalDays = diffDays(appState.todayDate, appState.furDate);
         const weeks = Math.floor(totalDays / 7);
         const days = ((totalDays % 7) + 7) % 7;
-        const remDays = 280 - totalDays;
+        const remDays = CYCLE_DAYS - totalDays;
         const remWeeks = Math.floor(Math.abs(remDays) / 7);
         const remRemDays = Math.abs(remDays) % 7;
         const classif = classifyGestation(weeks, days);
@@ -2515,7 +2545,7 @@
         // KPIs superiores
         const egShortText = totalDays >= 0 ? `${weeks} + ${days} Semanas` : `Pre-FUR (${totalDays} d)`;
         document.getElementById('kpi-eg').textContent = egShortText;
-        document.getElementById('kpi-eg-days').textContent = totalDays >= 0 ? `${totalDays} días transcurridos` : 'Fecha anterior a FUR';
+        document.getElementById('kpi-eg-days').textContent = totalDays >= 0 ? `${totalDays} días de gestación (Ciclo 40s)` : 'Fecha anterior a FUR';
         document.getElementById('kpi-fpp').textContent = formatLongDate(fppDate);
         document.getElementById('kpi-remaining').textContent = remDays >= 0
           ? `Faltan ${remWeeks} sem, ${remRemDays} d (${remDays} d)`
@@ -2540,7 +2570,7 @@
         document.getElementById('wheel-angle-badge').textContent = `Ángulo FUR: ${appState.wheelAngleDeg.toFixed(1)}°`;
         document.getElementById('wheel-center-eg').textContent = totalDays >= 0 ? `${weeks} + ${days} sem` : 'Pre-FUR';
         document.getElementById('wheel-center-fpp').textContent = `FPP: ${formatShortDate(fppDate)}`;
-        document.getElementById('wheel-center-bio').textContent = bio.peso ? `PFE: ${bio.peso} g` : 'PFE: --';
+        document.getElementById('wheel-center-bio').textContent = bio.peso ? `PFE: ${bio.peso} g` : 'Ciclo 0–40s';
         updateTodayNeedle();
 
         // Ficha Detallada
@@ -2650,7 +2680,7 @@
         container.innerHTML = '';
         filtered.forEach(p => {
           const furD = parseISO(p.furISO) || appState.furDate;
-          const fppD = addDays(furD, 280);
+          const fppD = addDays(furD, CYCLE_DAYS);
           const totD = diffDays(appState.todayDate, furD);
           const w = Math.floor(totD / 7);
           const d = ((totD % 7) + 7) % 7;
@@ -3170,7 +3200,7 @@
       }
 
       function copyClinicalSummary() {
-        const fppDate = addDays(appState.furDate, 280);
+        const fppDate = addDays(appState.furDate, CYCLE_DAYS);
         const totalDays = diffDays(appState.todayDate, appState.furDate);
         const weeks = Math.floor(totalDays / 7);
         const days = ((totalDays % 7) + 7) % 7;
